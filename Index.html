@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Econ-Ticket | ECON AURORA NIGHT — สโมสรนักศึกษาคณะเศรษฐศาสตร์ มหาวิทยาลัยเชียงใหม่</title>
+
+  <!-- Google Fonts: Prompt (Thai UI) + Cinzel Decorative & Cormorant Garamond (Celestial Display) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'sans-serif'],
+            display: ['Cinzel Decorative', 'Cormorant Garamond', 'serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+          },
+          colors: {
+            midnight: '#0B132B',
+            sapphire: '#182852',
+            periwinkle: '#2E4482',
+            ink: '#0F1A3A',
+            slateBlue: '#475882',
+            mistTop: '#EEF3FC',
+            mistBottom: '#E5ECFA',
+            iceBorder: '#D4E0F7',
+            iceSurface: '#F4F7FE',
+            brandBlue: '#2B4ACB',
+            brandIndigo: '#5B6CF6',
+            brandViolet: '#7E7CF9',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background: linear-gradient(180deg, #EEF3FC 0%, #E5ECFA 100%);
+      color: #0F1A3A;
+      font-family: 'Prompt', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Deep Midnight Celestial Hero */
+    .celestial-hero {
+      position: relative;
+      background: linear-gradient(155deg, #0B132B 0%, #16244C 48%, #263A74 100%);
+      overflow: hidden;
+    }
+
+    /* Animated Vertical Silver-White Light Pillars */
+    .light-pillar {
+      position: absolute;
+      top: -10%;
+      bottom: -10%;
+      background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(207,224,255,0.22) 28%, rgba(255,255,255,0.38) 55%, rgba(165,243,252,0.16) 80%, rgba(255,255,255,0) 100%);
+      filter: blur(8px);
+      pointer-events: none;
+      animation: pillarPulse 7s ease-in-out infinite alternate;
+    }
+    .light-pillar-thin {
+      position: absolute;
+      top: -5%;
+      bottom: -5%;
+      background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.45) 45%, rgba(207,224,255,0.28) 75%, rgba(255,255,255,0) 100%);
+      filter: blur(2px);
+      pointer-events: none;
+      animation: pillarPulse 5.5s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes pillarPulse {
+      0% { opacity: 0.38; transform: translateY(-2%) scaleY(0.98); }
+      100% { opacity: 0.85; transform: translateY(2%) scaleY(1.04); }
+    }
+
+    /* Subtle Iridescent Cloud-Prism Glow */
+    .prism-glow {
+      position: absolute;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(165,243,252,0.22) 0%, rgba(147,197,253,0.16) 35%, rgba(221,214,254,0.14) 62%, rgba(251,207,232,0.10) 80%, transparent 100%);
+      filter: blur(48px);
+      pointer-events: none;
+    }
+
+    /* Crisp Pearl-White Card with Sharp Ice-Periwinkle Border & Iridescent Top Hairline */
+    .pearl-card {
+      background: #FFFFFF;
+      border: 1px solid #D4E0F7;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(15, 29, 68, 0.08);
+      position: relative;
+    }
+    .pearl-card-prism::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 18px;
+      right: 18px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(165,243,252,0.2) 0%, #93C5FD 28%, #DDD6FE 55%, #FBCFE8 78%, rgba(165,243,252,0.2) 100%);
+    }
+
+    /* Luminous Sapphire-to-Periwinkle Primary CTA */
+    .btn-celestial {
+      background: linear-gradient(135deg, #2B4ACB 0%, #5B6CF6 55%, #7E7CF9 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px rgba(43, 74, 203, 0.28);
+      transition: all 0.22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-celestial::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,0.28) 50%, transparent 80%);
+      transform: translateX(-120%);
+      transition: transform 0.6s ease;
+    }
+    .btn-celestial:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(43, 74, 203, 0.36);
+    }
+    .btn-celestial:hover::after {
+      transform: translateX(120%);
+    }
+    .btn-celestial:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Crisp Form Inputs */
+    .ttm-field {
+      background: #FFFFFF;
+      border: 1.5px solid #C9D7F5;
+      color: #0F1A3A;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+    .ttm-field::placeholder {
+      color: #8A9BBF;
+    }
+    .ttm-field:focus {
+      outline: none;
+      border-color: #4F6BED;
+      box-shadow: 0 0 0 3.5px rgba(79, 107, 237, 0.16);
+    }
+
+    /* Architectural Ice Grid for Stage Map */
+    .stage-canvas-grid {
+      background-color: #F4F7FE;
+      background-image:
+        linear-gradient(to right, rgba(46, 68, 130, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(46, 68, 130, 0.05) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Interactive Stage Seats */
+    .seat-dot {
+      cursor: pointer;
+      transition: fill 0.16s ease, filter 0.16s ease;
+    }
+    .seat-dot:hover {
+      fill: #2B4ACB !important;
+      filter: drop-shadow(0 0 4px rgba(43, 74, 203, 0.45));
+    }
+
+    /* Scalloped Midnight Celestial E-Ticket */
+    .ticket-outer {
+      position: relative;
+      background: linear-gradient(135deg, #0B132B 0%, #172754 48%, #263B78 100%);
+      border-radius: 18px;
+      box-shadow: 0 24px 54px rgba(11, 19, 43, 0.32), 0 0 0 1px rgba(207, 224, 255, 0.35);
+      overflow: hidden;
+    }
+    .ticket-cut-top, .ticket-cut-bottom {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      background: #EAF0FB;
+      border-radius: 50%;
+      z-index: 20;
+      border: 1px solid #D4E0F7;
+    }
+    .ticket-cut-top { top: -13px; right: calc(26% - 13px); }
+    .ticket-cut-bottom { bottom: -13px; right: calc(26% - 13px); }
+    .ticket-scallop-l, .ticket-scallop-r {
+      position: absolute;
+      top: 20px;
+      bottom: 20px;
+      width: 10px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .ticket-scallop-l { left: -5px; }
+    .ticket-scallop-r { right: -5px; }
+    .scallop-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #EAF0FB;
+    }
+    @media (max-width: 767px) {
+      .ticket-cut-top, .ticket-cut-bottom { display: none; }
+    }
+
+    /* Iridescent Display Text on Dark Backgrounds */
+    .celestial-title {
+      background: linear-gradient(135deg, #FFFFFF 0%, #E0EEFF 42%, #C7D2FE 72%, #FBCFE8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 16px rgba(147, 197, 253, 0.45));
+    }
+
+    /* Queue Light Beam Progress */
+    @keyframes beamSweep {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(250%); }
+    }
+    .queue-beam-sweep {
+      animation: beamSweep 1.2s linear infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #E5ECFA; }
+    ::-webkit-scrollbar-thumb { background: #B8C9EC; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #8FA9E0; }
+  </style>
+</head>
+<body class="flex flex-col selection:bg-brandIndigo/20 selection:text-ink">
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[90] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Stage Map Hover Tooltip -->
+  <div id="stageTooltip" class="fixed z-[70] hidden pointer-events-none px-3.5 py-2 rounded-xl bg-midnight/95 border border-blue-200/40 text-white text-xs font-medium shadow-xl backdrop-blur-md">
+    โซนที่นั่งชมการแสดง • Free Seating (เลือกที่นั่งหน้างานตามลำดับก่อน-หลัง)
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIRTUAL QUEUE TRANSITION MODAL (1.4s AUTO-COMPLETE)                   -->
+  <!-- ===================================================================== -->
+  <div id="virtualQueueModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-midnight/75 backdrop-blur-md px-4">
+    <div class="pearl-card pearl-card-prism max-w-md w-full p-7 sm:p-8 text-center">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-iceSurface border border-iceBorder flex items-center justify-center text-brandBlue mb-4">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/>
+        </svg>
+      </div>
+      <div class="font-display text-xl font-bold text-ink tracking-wider mb-1">ECON AURORA NIGHT</div>
+      <p class="text-sm text-slateBlue mb-5">กำลังพาท่านเข้าสู่ระบบรับบัตร Econ Aurora Night...</p>
+
+      <!-- Vertical Silver Light-Beam Progress Bar -->
+      <div class="relative w-full h-3 bg-iceSurface rounded-full overflow-hidden border border-iceBorder mb-2">
+        <div id="queueBar" class="relative h-full w-0 rounded-full bg-gradient-to-r from-brandBlue via-brandIndigo to-sky-300 transition-all duration-100 ease-linear overflow-hidden">
+          <div class="queue-beam-sweep absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/70 to-transparent"></div>
+        </div>
+      </div>
+      <div class="flex items-center justify-between text-xs text-slateBlue mb-5">
+        <span id="queueMsg">กำลังตรวจสอบสิทธิ์เข้าชมงาน...</span>
+        <span id="queuePct" class="font-semibold text-brandBlue">0%</span>
+      </div>
+
+      <button type="button" onclick="skipVirtualQueue()" class="text-xs text-slateBlue hover:text-brandBlue underline underline-offset-4 transition">
+        ข้าม
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR (MIDNIGHT SAPPHIRE #0B132B)                        -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-midnight/95 border-b border-blue-200/20 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <button type="button" onclick="showLandingView()" class="flex items-center gap-3 text-left group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-400/25 via-indigo-400/20 to-white/15 border border-blue-200/35 flex items-center justify-center shadow-[0_0_16px_rgba(147,197,253,0.28)]">
+          <svg class="w-5 h-5 text-blue-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-display font-bold text-sm sm:text-base tracking-wider text-white group-hover:text-blue-200 transition">ECON-TICKET</div>
+          <div class="text-[11px] text-blue-200/75 leading-tight">สโมสรนักศึกษาคณะเศรษฐศาสตร์ มช.</div>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="เมนูหลัก" class="hidden md:flex items-center gap-7 text-sm text-blue-100/85">
+        <button type="button" onclick="scrollToDetails()" class="hover:text-white transition font-medium">รายละเอียดงาน</button>
+        <button type="button" onclick="openStageDirectly()" class="hover:text-white transition font-medium">ผังเวที</button>
+      </nav>
+
+      <!-- Lookup My Ticket Button -->
+      <button type="button" onclick="openLookupModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-blue-200/35 text-xs sm:text-sm text-white font-medium transition shrink-0">
+        <svg class="w-4 h-4 text-blue-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-3.5-3.5"/>
+        </svg>
+        <span>ตรวจสอบบัตรของฉัน</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 0: EVENT DETAIL PAGE (AUTHENTIC THAITICKETMAJOR LANDING PAGE)    -->
+  <!-- ===================================================================== -->
+  <div id="landingView" class="flex-1 flex flex-col">
+
+    <!-- FULL-WIDTH DEEP MIDNIGHT CELESTIAL HERO BANNER -->
+    <section class="celestial-hero pt-7 pb-14 sm:pt-10 sm:pb-16">
+      <!-- Twinkling Starfield & Water-Starlight Canvas -->
+      <canvas id="heroStarCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-85"></canvas>
+
+      <!-- Vertical Silver-White Light Pillars (Matching Moodboard) -->
+      <div class="light-pillar left-[8%] w-16" style="animation-delay: 0s;"></div>
+      <div class="light-pillar-thin left-[14%] w-2" style="animation-delay: 1.2s;"></div>
+      <div class="light-pillar left-[32%] w-24 opacity-50" style="animation-delay: 2s;"></div>
+      <div class="light-pillar-thin left-[66%] w-2.5" style="animation-delay: 0.7s;"></div>
+      <div class="light-pillar right-[14%] w-20" style="animation-delay: 1.5s;"></div>
+      <div class="light-pillar-thin right-[8%] w-1.5" style="animation-delay: 2.6s;"></div>
+
+      <!-- Subtle Iridescent Cloud-Prism Glows -->
+      <div class="prism-glow -top-24 left-1/4 w-[420px] h-[260px]"></div>
+      <div class="prism-glow -bottom-24 right-1/4 w-[380px] h-[240px]"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
+        <!-- Breadcrumb -->
+        <div class="flex items-center gap-2 text-xs text-blue-200/70 mb-5">
+          <span>หน้าแรก</span>
+          <span>/</span>
+          <span>คอนเสิร์ตและการแสดงสด</span>
+          <span>/</span>
+          <span class="text-white font-medium">ECON AURORA NIGHT 2025</span>
+        </div>
+
+        <!-- 2-Column Hero Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
+
+          <!-- Left Column: Vertical Concert Poster Card -->
+          <div class="lg:col-span-4 xl:col-span-4">
+            <div class="relative rounded-2xl overflow-hidden border border-blue-200/35 shadow-[0_24px_54px_rgba(6,11,28,0.65)] aspect-[3/4] max-w-[340px] mx-auto lg:max-w-none flex flex-col justify-between p-6 text-center bg-midnight">
+              <!-- Poster Celestial Artwork SVG -->
+              <svg class="absolute inset-0 w-full h-full object-cover pointer-events-none" viewBox="0 0 420 560" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="postSky" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#091026"/>
+                    <stop offset="50%" stop-color="#1A2C5E"/>
+                    <stop offset="100%" stop-color="#283F7E"/>
+                  </linearGradient>
+                  <linearGradient id="postBeam" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+                    <stop offset="45%" stop-color="#CFE0FF" stop-opacity="0.38"/>
+                    <stop offset="75%" stop-color="#FFFFFF" stop-opacity="0.52"/>
+                    <stop offset="100%" stop-color="#A5F3FC" stop-opacity="0"/>
+                  </linearGradient>
+                  <radialGradient id="postPrism" cx="50%" cy="34%" r="52%">
+                    <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.45"/>
+                    <stop offset="48%" stop-color="#DDD6FE" stop-opacity="0.2"/>
+                    <stop offset="75%" stop-color="#FBCFE8" stop-opacity="0.12"/>
+                    <stop offset="100%" stop-color="#091026" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <rect width="420" height="560" fill="url(#postSky)"/>
+                <rect width="420" height="560" fill="url(#postPrism)"/>
+                <!-- Vertical Silver Light Pillars -->
+                <rect x="86" y="40" width="22" height="390" fill="url(#postBeam)"/>
+                <rect x="122" y="65" width="7" height="365" fill="url(#postBeam)"/>
+                <rect x="292" y="55" width="18" height="380" fill="url(#postBeam)"/>
+                <rect x="322" y="80" width="6" height="340" fill="url(#postBeam)"/>
+                <!-- Crescent Moon -->
+                <circle cx="354" cy="84" r="20" fill="#F8FAFC" fill-opacity="0.92"/>
+                <circle cx="345" cy="79" r="18" fill="#14234B"/>
+                <!-- Orbital Ring -->
+                <ellipse cx="210" cy="236" rx="172" ry="52" fill="none" stroke="#E0EEFF" stroke-opacity="0.55" stroke-width="1.2" transform="rotate(-11 210 236)"/>
+                <!-- Crystalline Mountains & Lake -->
+                <path d="M0,560 L0,438 L58,386 L124,424 L190,396 L252,438 L314,398 L368,426 L420,404 L420,560 Z" fill="#0A132C" fill-opacity="0.88"/>
+                <rect x="0" y="468" width="420" height="92" fill="#132248" fill-opacity="0.78"/>
+                <ellipse cx="210" cy="502" rx="135" ry="14" fill="#CFE0FF" fill-opacity="0.28"/>
+                <ellipse cx="210" cy="516" rx="80" ry="8" fill="#FFFFFF" fill-opacity="0.26"/>
+                <!-- Ice Crystals Foreground -->
+                <polygon points="14,560 36,466 58,560" fill="#CFE0FF" fill-opacity="0.48"/>
+                <polygon points="44,560 66,490 86,560" fill="#E0EEFF" fill-opacity="0.42"/>
+                <polygon points="354,560 378,476 404,560" fill="#A5F3FC" fill-opacity="0.38"/>
+              </svg>
+
+              <!-- Poster Top -->
+              <div class="relative z-10 pt-1">
+                <p class="text-[10px] tracking-[0.26em] text-blue-100/90 uppercase font-medium">
+                  FACULTY OF ECONOMICS<br/>CHIANG MAI UNIVERSITY
+                </p>
+              </div>
+
+              <!-- Poster Center -->
+              <div class="relative z-10 my-auto py-3">
+                <div class="font-display text-sm tracking-[0.38em] text-blue-100 mb-1">ECON</div>
+                <div class="font-display text-4xl font-black tracking-wider celestial-title leading-none">AURORA</div>
+                <p class="font-serif italic text-base text-blue-100/95 mt-2.5 tracking-wide">
+                  A New Light, A New Beginning
+                </p>
+                <div class="mt-4 inline-flex flex-col items-center gap-0.5 px-4 py-2 rounded-xl bg-midnight/65 border border-blue-200/30 backdrop-blur-sm">
+                  <div class="font-serif text-base font-semibold tracking-[0.18em] text-white">6 FEBRUARY 2025</div>
+                  <div class="text-[10px] tracking-[0.22em] text-sky-200 uppercase">THE AUDITORIUM</div>
+                </div>
+              </div>
+
+              <!-- Poster Bottom -->
+              <div class="relative z-10">
+                <span class="inline-block px-3 py-1 rounded-full bg-white/10 border border-blue-200/30 text-[11px] text-blue-100">
+                  สโมสรนักศึกษาคณะเศรษฐศาสตร์ มช.
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Concert Metadata + Iconic TTM White Show Rounds Card -->
+          <div class="lg:col-span-8 xl:col-span-8 space-y-6">
+            <div>
+              <!-- Category Badges -->
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full bg-white/12 border border-blue-200/35 text-blue-100 text-xs font-medium">
+                  คอนเสิร์ตและการแสดงสด
+                </span>
+                <span class="px-3 py-1 rounded-full bg-sky-300/15 border border-sky-200/40 text-sky-100 text-xs font-semibold">
+                  เข้าชมฟรี 0 บาท
+                </span>
+                <span class="px-3 py-1 rounded-full bg-indigo-300/15 border border-indigo-200/40 text-indigo-100 text-xs font-medium">
+                  Free Seating
+                </span>
+              </div>
+
+              <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
+                ECON AURORA NIGHT 2025
+              </h1>
+              <p class="text-sm text-blue-100/80 mt-2 leading-relaxed max-w-2xl">
+                ค่ำคืนแห่งแสงเหนือและเสียงดนตรีโดยชมรมดนตรี และชมรม Econ Performance พร้อมรับ E-Ticket เพื่อเข้างานและร่วมลุ้นรางวัล Lucky Seat ในวันงานจริง
+              </p>
+            </div>
+
+            <!-- Crisp Info Grid with Thin-Stroke SVG Icons -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4 border-y border-blue-200/20 text-sm">
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-white/10 border border-blue-200/25 flex items-center justify-center shrink-0 text-sky-200">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                </div>
+                <div>
+                  <div class="text-xs text-blue-200/75">วันแสดง</div>
+                  <div class="font-semibold text-white">วันพฤหัสบดีที่ 6 กุมภาพันธ์ 2568</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-white/10 border border-blue-200/25 flex items-center justify-center shrink-0 text-sky-200">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                </div>
+                <div>
+                  <div class="text-xs text-blue-200/75">สถานที่แสดง</div>
+                  <div class="font-semibold text-white">The Auditorium คณะเศรษฐศาสตร์ มช.</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-white/10 border border-blue-200/25 flex items-center justify-center shrink-0 text-sky-200">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                </div>
+                <div>
+                  <div class="text-xs text-blue-200/75">การแสดงโดย</div>
+                  <div class="font-semibold text-white">ชมรมดนตรี & ชมรม Econ Performance</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-white/10 border border-blue-200/25 flex items-center justify-center shrink-0 text-sky-200">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <div>
+                  <div class="text-xs text-blue-200/75">ผู้จัดงาน</div>
+                  <div class="font-semibold text-white">สโมสรนักศึกษาคณะเศรษฐศาสตร์ มหาวิทยาลัยเชียงใหม่</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ICONIC THAITICKETMAJOR WHITE "รอบการแสดง (SHOW ROUNDS)" CARD -->
+            <div class="pearl-card pearl-card-prism overflow-hidden">
+              <div class="px-5 py-3 bg-iceSurface border-b border-iceBorder flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-brandBlue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7z"/></svg>
+                  <span class="text-sm font-bold text-ink">รอบการแสดง (Show Rounds)</span>
+                </div>
+                <span class="text-xs text-slateBlue">จำกัด 1 สิทธิ์ / ท่าน</span>
+              </div>
+
+              <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-base font-bold text-ink">วันพฤหัสบดีที่ 6 กุมภาพันธ์ 2568</span>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-teal-700 text-xs font-semibold">
+                      <span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span>
+                      เปิดลงทะเบียน
+                    </span>
+                  </div>
+                  <div class="text-xs sm:text-sm text-slateBlue">
+                    ประตูเปิด 17:30 น. • The Auditorium • บัตรเข้าชมทั่วไป (Free Seating)
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between sm:justify-end gap-4 pt-3 sm:pt-0 border-t sm:border-t-0 border-iceBorder shrink-0">
+                  <div class="text-left sm:text-right">
+                    <div class="text-[11px] text-slateBlue">ราคาบัตร</div>
+                    <div class="text-lg font-bold text-brandBlue">ฟรี (฿0)</div>
+                  </div>
+                  <button type="button" onclick="startBookingFlow()" class="btn-celestial px-6 py-3 rounded-xl font-bold text-sm">
+                    รับบัตรเข้างาน
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BELOW HERO: THAITICKETMAJOR TABBED INFO CARD ON MOONLIGHT MIST -->
+    <section id="detailsSection" class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
+      <div class="pearl-card overflow-hidden">
+        <!-- Tabs Header -->
+        <div class="flex overflow-x-auto border-b border-iceBorder bg-iceSurface px-2 sm:px-4">
+          <button type="button" onclick="switchInfoTab('desc')" id="tabBtn-desc" class="info-tab-btn px-4 sm:px-6 py-3.5 text-sm font-semibold border-b-2 border-brandBlue text-brandBlue whitespace-nowrap transition">
+            รายละเอียดงาน
+          </button>
+          <button type="button" onclick="switchInfoTab('terms')" id="tabBtn-terms" class="info-tab-btn px-4 sm:px-6 py-3.5 text-sm font-medium border-b-2 border-transparent text-slateBlue hover:text-ink whitespace-nowrap transition">
+            เงื่อนไขการรับบัตร & Lucky Seat
+          </button>
+          <button type="button" onclick="switchInfoTab('highlight')" id="tabBtn-highlight" class="info-tab-btn px-4 sm:px-6 py-3.5 text-sm font-medium border-b-2 border-transparent text-slateBlue hover:text-ink whitespace-nowrap transition">
+            ไฮไลต์การแสดง
+          </button>
+        </div>
+
+        <!-- Tab 1: รายละเอียดงาน -->
+        <div id="tabPane-desc" class="info-tab-pane p-6 sm:p-8 space-y-4 text-sm text-slateBlue leading-relaxed">
+          <h2 class="text-lg font-bold text-ink">ECON AURORA NIGHT : A New Light, A New Beginning</h2>
+          <p>
+            สโมสรนักศึกษาคณะเศรษฐศาสตร์ มหาวิทยาลัยเชียงใหม่ ขอเชิญนักศึกษาทุกชั้นปีร่วมสัมผัสค่ำคืนแห่งแสงเหนือและเสียงดนตรีในงาน <strong class="text-ink">Econ Aurora Night</strong> พบกับการแสดงสดจาก <strong class="text-ink">ชมรมดนตรี</strong> และโชว์สุดพิเศษจาก <strong class="text-ink">ชมรม Econ Performance</strong> ที่จัดเต็มทั้งแสง สี เสียง ณ The Auditorium คณะเศรษฐศาสตร์ มหาวิทยาลัยเชียงใหม่
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div class="p-4 rounded-xl bg-iceSurface border border-iceBorder">
+              <div class="text-xs font-semibold text-brandBlue mb-1">เข้าชมฟรีตลอดงาน</div>
+              <div class="text-xs text-slateBlue">ไม่มีค่าใช้จ่ายหรือค่าธรรมเนียมการจองบัตร เพียงลงทะเบียนผ่านระบบ Econ-Ticket</div>
+            </div>
+            <div class="p-4 rounded-xl bg-iceSurface border border-iceBorder">
+              <div class="text-xs font-semibold text-brandBlue mb-1">ระบบที่นั่ง Free Seating</div>
+              <div class="text-xs text-slateBlue">ไม่มีการล็อคที่นั่งล่วงหน้า สามารถเลือกที่นั่งได้ตามลำดับการเข้างานหน้าประตู</div>
+            </div>
+            <div class="p-4 rounded-xl bg-iceSurface border border-iceBorder">
+              <div class="text-xs font-semibold text-brandBlue mb-1">จัดส่ง E-Ticket อัตโนมัติ</div>
+              <div class="text-xs text-slateBlue">แสดงบัตรบนหน้าเว็บทันที พร้อมส่งเข้า Gmail และ CMU Mail ในนามสโมสรฯ</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: เงื่อนไขการรับบัตร & Lucky Seat -->
+        <div id="tabPane-terms" class="info-tab-pane hidden p-6 sm:p-8 space-y-3 text-sm text-slateBlue leading-relaxed">
+          <h2 class="text-lg font-bold text-ink">เงื่อนไขการลงทะเบียนรับบัตรและสิทธิ์ Lucky Seat</h2>
+          <ul class="space-y-2.5 list-disc pl-5">
+            <li>จำกัดสิทธิ์การลงทะเบียน <strong class="text-ink">1 ท่าน ต่อ 1 สิทธิ์</strong> เท่านั้น ระบบจะตรวจสอบความซ้ำซ้อนจากรหัสนักศึกษา, Gmail และ CMU Mail</li>
+            <li>บัตรเข้าชมเป็นแบบ <strong class="text-ink">Free Seating</strong> ไม่มีการล็อคที่นั่ง ผู้เข้าร่วมสามารถเลือกที่นั่งในหอประชุมตามลำดับก่อน-หลังในวันงาน</li>
+            <li>เมื่อลงทะเบียนสำเร็จ ท่านจะได้รับรหัส <strong class="text-brandBlue">Lucky Seat (EA-2025-XXXX)</strong> บน E-Ticket เพื่อใช้แสดงหน้าประตูเข้างานและร่วมสุ่มรับของรางวัลพิเศษในวันงานจริง</li>
+            <li>ระบบจะจัดส่งสำเนา E-Ticket ไปยังทั้ง <strong class="text-ink">Gmail กล่องจดหมายหลัก</strong> และ <strong class="text-ink">CMU Mail</strong> ภายใต้ชื่อผู้ส่ง <strong class="text-ink">สโมสรนักศึกษาคณะเศรษฐศาสตร์ มหาวิทยาลัยเชียงใหม่</strong></li>
+          </ul>
+        </div>
+
+        <!-- Tab 3: ไฮไลต์การแสดง -->
+        <div id="tabPane-highlight" class="info-tab-pane hidden p-6 sm:p-8 space-y-4 text-sm text-slateBlue leading-relaxed">
+          <h2 class="text-lg font-bold text-ink">ไฮไลต์การแสดงภายในค่ำคืน Econ Aurora Night</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-xl bg-iceSurface border border-iceBorder space-y-1.5">
+              <div class="text-sm font-bold text-ink">ชมรมดนตรี คณะเศรษฐศาสตร์</div>
+              <p class="text-xs text-slateBlue leading-relaxed">
+                เพลิดเพลินกับบทเพลงคัดสรรและดนตรีสดเต็มรูปแบบ ที่ออกแบบบรรยากาศให้เข้ากับค่ำคืนแสงเหนือและแสงจันทร์
+              </p>
+            </div>
+            <div class="p-5 rounded-xl bg-iceSurface border border-iceBorder space-y-1.5">
+              <div class="text-sm font-bold text-ink">ชมรม Econ Performance</div>
+              <p class="text-xs text-slateBlue leading-relaxed">
+                พบกับการแสดงเพอร์ฟอร์แมนซ์สุดตระการตาที่ผสานแสงสีและเรื่องราว A New Light, A New Beginning บนเวที The Auditorium
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- BOOKING FLOW (VIEWS 1, 2, 3) WITH STICKY TTM 3-STEP PROGRESS BAR      -->
+  <!-- ===================================================================== -->
+  <div id="bookingView" class="hidden flex-1 flex flex-col">
+
+    <!-- Sticky ThaiTicketMajor 3-Step Progress Bar (White Bar, Sharp Bottom Border) -->
+    <div class="sticky top-16 z-30 bg-white border-b border-iceBorder shadow-sm">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+        <ol class="grid grid-cols-3 gap-2 sm:gap-4">
+          <li id="progStep1" class="flex items-center gap-2 sm:gap-3">
+            <span class="p-num w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center shrink-0">1</span>
+            <span class="p-txt text-xs sm:text-sm font-semibold truncate">ดูผังเวทีและยืนยันสิทธิ์</span>
+          </li>
+          <li id="progStep2" class="flex items-center gap-2 sm:gap-3">
+            <span class="p-num w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center shrink-0">2</span>
+            <span class="p-txt text-xs sm:text-sm font-medium truncate">กรอกข้อมูลผู้ลงทะเบียน</span>
+          </li>
+          <li id="progStep3" class="flex items-center gap-2 sm:gap-3">
+            <span class="p-num w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center shrink-0">3</span>
+            <span class="p-txt text-xs sm:text-sm font-medium truncate">ตรวจสอบและรับ E-Ticket</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Booking Workspace Container -->
+    <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+      <!-- 2-COLUMN TTM LAYOUT (Steps 1, 2, 3-Review) -->
+      <div id="twoColBooking" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT MAIN COLUMN (~66% = 8 Cols) -->
+        <div class="lg:col-span-8 space-y-6">
+
+          <!-- =============================================================== -->
+          <!-- STEP 1: INTERACTIVE AUDITORIUM STAGE MAP                        -->
+          <!-- =============================================================== -->
+          <section id="step1Pane" class="pearl-card pearl-card-prism p-5 sm:p-7 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-iceBorder">
+              <div>
+                <div class="text-xs font-semibold text-brandBlue">ขั้นตอนที่ 1</div>
+                <h2 class="text-lg sm:text-xl font-bold text-ink mt-0.5">ผังเวทีและการแสดง (The Auditorium)</h2>
+              </div>
+              <span class="self-start sm:self-auto px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-brandBlue text-xs font-semibold">
+                Free Seating • ไม่ล็อคที่นั่ง
+              </span>
+            </div>
+
+            <!-- Architectural Ice-Grid Stage Map Canvas (ZERO Group Names) -->
+            <div class="w-full overflow-x-auto pb-1">
+              <div class="min-w-[620px] stage-canvas-grid rounded-2xl border border-iceBorder p-4">
+                <svg id="auditoriumSvg" viewBox="0 0 1100 570" class="w-full h-auto select-none" aria-label="ผังเวทีหอประชุม"></svg>
+              </div>
+            </div>
+
+            <!-- Legend Bar -->
+            <div class="rounded-xl p-4 bg-iceSurface border border-iceBorder space-y-2 text-xs sm:text-sm text-slateBlue">
+              <div class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-brandBlue shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg>
+                <span>ที่นั่งทั้งหมดเปิดแบบ <strong class="text-ink">Free Seating (ไม่มีการล็อคที่นั่งล่วงหน้า)</strong> สามารถเลือกที่นั่งหน้างานตามลำดับก่อน-หลัง</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-brandIndigo shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1z"/></svg>
+                <span>ระบบจะออกรหัส <strong class="text-ink">E-Ticket (EA-2025-XXXX)</strong> เพื่อใช้เข้างานและร่วมสุ่ม <strong class="text-brandBlue">Lucky Seat</strong> ในวันงาน</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- =============================================================== -->
+          <!-- STEP 2: REGISTRATION FORM                                       -->
+          <!-- =============================================================== -->
+          <section id="step2Pane" class="hidden pearl-card pearl-card-prism p-5 sm:p-7 space-y-5">
+            <div class="pb-4 border-b border-iceBorder">
+              <div class="text-xs font-semibold text-brandBlue">ขั้นตอนที่ 2</div>
+              <h2 class="text-lg sm:text-xl font-bold text-ink mt-0.5">กรอกข้อมูลผู้ลงทะเบียน</h2>
+              <p class="text-xs sm:text-sm text-slateBlue mt-1">
+                กรุณากรอกข้อมูลให้ครบถ้วนเพื่อออกบัตร E-Ticket และดูแลความปลอดภัยภายในงาน (จำกัด 1 สิทธิ์ต่อท่าน)
+              </p>
+            </div>
+
+            <!-- Duplicate Protection Banner -->
+            <div id="duplicateBanner" class="hidden rounded-xl p-4 sm:p-5 bg-rose-50 border border-rose-200 space-y-3">
+              <div class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-rose-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></svg>
+                <div>
+                  <div class="text-sm font-bold text-rose-900">รหัสนักศึกษาหรืออีเมลนี้ได้ลงทะเบียนรับสิทธิ์ไปแล้ว (จำกัด 1 สิทธิ์ต่อท่าน)</div>
+                  <p id="duplicateBannerMsg" class="text-xs sm:text-sm text-rose-700 mt-1">
+                    ท่านสามารถกดปุ่มด้านล่างเพื่อเรียกดูหรือดาวน์โหลด E-Ticket เดิมของท่านได้ทันที
+                  </p>
+                </div>
+              </div>
+              <div class="pl-8">
+                <button type="button" onclick="openDuplicateTicket()" class="btn-celestial px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold">
+                  ดู E-Ticket เดิมของฉัน
+                </button>
+              </div>
+            </div>
+
+            <form id="regForm" class="space-y-5" novalidate>
+              <!-- 1. Full Name & 2. Student ID -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="fFullName" class="block text-sm font-semibold text-ink mb-1.5">
+                    ชื่อ-นามสกุล <span class="text-rose-500">*</span>
+                  </label>
+                  <input type="text" id="fFullName" required placeholder="เช่น นางสาวแสงเหนือ เศรษฐศาสตร์" class="ttm-field w-full px-3.5 py-2.5 text-sm" />
+                  <p id="err-fFullName" class="hidden text-xs text-rose-600 mt-1"></p>
+                </div>
+
+                <div>
+                  <label for="fStudentId" class="block text-sm font-semibold text-ink mb-1.5">
+                    รหัสนักศึกษา (9 หลัก) <span class="text-rose-500">*</span>
+                  </label>
+                  <input type="text" id="fStudentId" required maxlength="9" inputmode="numeric" placeholder="เช่น 661610001" class="ttm-field w-full px-3.5 py-2.5 text-sm font-mono tracking-wider" />
+                  <p id="err-fStudentId" class="hidden text-xs text-rose-600 mt-1"></p>
+                </div>
+              </div>
+
+              <!-- 3. Faculty -->
+              <div>
+                <label for="fFaculty" class="block text-sm font-semibold text-ink mb-1.5">
+                  คณะที่สังกัด <span class="text-rose-500">*</span>
+                </label>
+                <select id="fFaculty" required class="ttm-field w-full px-3.5 py-2.5 text-sm">
+                  <option value="คณะเศรษฐศาสตร์" selected>คณะเศรษฐศาสตร์</option>
+                  <option value="คณะบริหารธุรกิจ">คณะบริหารธุรกิจ</option>
+                  <option value="คณะมนุษยศาสตร์">คณะมนุษยศาสตร์</option>
+                  <option value="คณะสังคมศาสตร์">คณะสังคมศาสตร์</option>
+                  <option value="คณะนิติศาสตร์">คณะนิติศาสตร์</option>
+                  <option value="คณะการสื่อสารมวลชน">คณะการสื่อสารมวลชน</option>
+                  <option value="คณะรัฐศาสตร์และรัฐประศาสนศาสตร์">คณะรัฐศาสตร์และรัฐประศาสนศาสตร์</option>
+                  <option value="คณะวิทยาศาสตร์">คณะวิทยาศาสตร์</option>
+                  <option value="คณะวิศวกรรมศาสตร์">คณะวิศวกรรมศาสตร์</option>
+                  <option value="คณะสถาปัตยกรรมศาสตร์">คณะสถาปัตยกรรมศาสตร์</option>
+                  <option value="คณะวิจิตรศิลป์">คณะวิจิตรศิลป์</option>
+                  <option value="คณะศึกษาศาสตร์">คณะศึกษาศาสตร์</option>
+                  <option value="คณะแพทยศาสตร์">คณะแพทยศาสตร์</option>
+                  <option value="คณะเภสัชศาสตร์">คณะเภสัชศาสตร์</option>
+                  <option value="คณะพยาบาลศาสตร์">คณะพยาบาลศาสตร์</option>
+                  <option value="คณะทันตแพทยศาสตร์">คณะทันตแพทยศาสตร์</option>
+                  <option value="คณะเทคนิคการแพทย์">คณะเทคนิคการแพทย์</option>
+                  <option value="คณะสัตวแพทยศาสตร์">คณะสัตวแพทยศาสตร์</option>
+                  <option value="คณะสาธารณสุขศาสตร์">คณะสาธารณสุขศาสตร์</option>
+                  <option value="คณะเกษตรศาสตร์">คณะเกษตรศาสตร์</option>
+                  <option value="คณะอุตสาหกรรมเกษตร">คณะอุตสาหกรรมเกษตร</option>
+                  <option value="วิทยาลัยศิลปะ สื่อ และเทคโนโลยี (CAMT)">วิทยาลัยศิลปะ สื่อ และเทคโนโลยี (CAMT)</option>
+                  <option value="วิทยาลัยนานาชาตินวัตกรรมดิจิทัล">วิทยาลัยนานาชาตินวัตกรรมดิจิทัล</option>
+                  <option value="อื่นๆ">อื่นๆ (โปรดระบุ)</option>
+                </select>
+                <div id="otherFacultyWrap" class="hidden mt-2.5">
+                  <input type="text" id="fOtherFaculty" placeholder="ระบุชื่อคณะหรือหน่วยงานที่สังกัด" class="ttm-field w-full px-3.5 py-2.5 text-sm" />
+                </div>
+                <p id="err-fFaculty" class="hidden text-xs text-rose-600 mt-1"></p>
+              </div>
+
+              <!-- 4. Year of Study Segmented Pills -->
+              <div>
+                <label class="block text-sm font-semibold text-ink mb-2">
+                  ชั้นปีที่กำลังศึกษา <span class="text-rose-500">*</span>
+                </label>
+                <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="fYear" value="ปี 1" class="peer sr-only" required />
+                    <div class="text-center py-2 px-2 rounded-xl border border-iceBorder bg-iceSurface text-xs sm:text-sm text-slateBlue peer-checked:bg-[#EDF3FF] peer-checked:border-[#3B5BDB] peer-checked:text-brandBlue peer-checked:font-bold transition">ปี 1</div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="fYear" value="ปี 2" class="peer sr-only" />
+                    <div class="text-center py-2 px-2 rounded-xl border border-iceBorder bg-iceSurface text-xs sm:text-sm text-slateBlue peer-checked:bg-[#EDF3FF] peer-checked:border-[#3B5BDB] peer-checked:text-brandBlue peer-checked:font-bold transition">ปี 2</div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="fYear" value="ปี 3" class="peer sr-only" />
+                    <div class="text-center py-2 px-2 rounded-xl border border-iceBorder bg-iceSurface text-xs sm:text-sm text-slateBlue peer-checked:bg-[#EDF3FF] peer-checked:border-[#3B5BDB] peer-checked:text-brandBlue peer-checked:font-bold transition">ปี 3</div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="fYear" value="ปี 4" class="peer sr-only" />
+                    <div class="text-center py-2 px-2 rounded-xl border border-iceBorder bg-iceSurface text-xs sm:text-sm text-slateBlue peer-checked:bg-[#EDF3FF] peer-checked:border-[#3B5BDB] peer-checked:text-brandBlue peer-checked:font-bold transition">ปี 4</div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="fYear" value="ปี 5 ขึ้นไป" class="peer sr-only" />
+                    <div class="text-center py-2 px-1.5 rounded-xl border border-iceBorder bg-iceSurface text-xs text-slateBlue peer-checked:bg-[#EDF3FF] peer-checked:border-[#3B5BDB] peer-checked:text-brandBlue peer-checked:font-bold transition">ปี 5 ขึ้นไป</div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="fYear" value="บุคลากร / อื่นๆ" class="peer sr-only" />
+                    <div class="text-center py-2 px-1.5 rounded-xl border border-iceBorder bg-iceSurface text-xs text-slateBlue peer-checked:bg-[#EDF3FF] peer-checked:border-[#3B5BDB] peer-checked:text-brandBlue peer-checked:font-bold transition">บุคลากร/อื่นๆ</div>
+                  </label>
+                </div>
+                <p id="err-fYear" class="hidden text-xs text-rose-600 mt-1"></p>
+              </div>
+
+              <!-- 5. Gmail & 6. CMU Mail -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="fGmail" class="block text-sm font-semibold text-ink mb-1.5">
+                    อีเมลหลัก Gmail <span class="text-rose-500">*</span>
+                  </label>
+                  <input type="email" id="fGmail" required placeholder="yourname@gmail.com" class="ttm-field w-full px-3.5 py-2.5 text-sm" />
+                  <p class="text-[11px] text-slateBlue mt-1">สำหรับรับ E-Ticket เข้ากล่องจดหมายหลัก</p>
+                  <p id="err-fGmail" class="hidden text-xs text-rose-600 mt-1"></p>
+                </div>
+
+                <div>
+                  <label for="fCmuMail" class="block text-sm font-semibold text-ink mb-1.5">
+                    อีเมลมหาวิทยาลัย CMU Mail <span class="text-rose-500">*</span>
+                  </label>
+                  <input type="email" id="fCmuMail" required placeholder="firstname_l@cmu.ac.th" class="ttm-field w-full px-3.5 py-2.5 text-sm" />
+                  <p class="text-[11px] text-slateBlue mt-1">ระบบจะจัดส่ง E-Ticket สำเนาเข้า CMU Mail ด้วย (@cmu.ac.th)</p>
+                  <p id="err-fCmuMail" class="hidden text-xs text-rose-600 mt-1"></p>
+                </div>
+              </div>
+
+              <!-- 7. Allergies -->
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <label for="fAllergies" class="text-sm font-semibold text-ink">
+                    อาการแพ้ (อาหาร / ยา / สิ่งแวดล้อม) <span class="text-rose-500">*</span>
+                  </label>
+                  <button type="button" onclick="quickFill('fAllergies', 'ไม่มีอาการแพ้')" class="px-3 py-1 rounded-full bg-[#EDF3FF] hover:bg-blue-100 border border-[#C9D7F5] text-brandBlue text-xs font-medium transition">
+                    ไม่มีอาการแพ้
+                  </button>
+                </div>
+                <input type="text" id="fAllergies" required placeholder="ระบุอาการแพ้ หรือกดปุ่ม ไม่มีอาการแพ้" class="ttm-field w-full px-3.5 py-2.5 text-sm" />
+                <p id="err-fAllergies" class="hidden text-xs text-rose-600 mt-1"></p>
+              </div>
+
+              <!-- 8. Medical Conditions -->
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <label for="fMedical" class="text-sm font-semibold text-ink">
+                    โรคประจำตัว <span class="text-rose-500">*</span>
+                  </label>
+                  <button type="button" onclick="quickFill('fMedical', 'ไม่มีโรคประจำตัว')" class="px-3 py-1 rounded-full bg-[#EDF3FF] hover:bg-blue-100 border border-[#C9D7F5] text-brandBlue text-xs font-medium transition">
+                    ไม่มีโรคประจำตัว
+                  </button>
+                </div>
+                <input type="text" id="fMedical" required placeholder="ระบุโรคประจำตัว หรือกดปุ่ม ไม่มีโรคประจำตัว" class="ttm-field w-full px-3.5 py-2.5 text-sm" />
+                <p id="err-fMedical" class="hidden text-xs text-rose-600 mt-1"></p>
+              </div>
+
+              <!-- 9. PDPA Consent Box -->
+              <div class="rounded-xl p-4 bg-[#F4F7FE] border border-[#C9D7F5]">
+                <label class="flex items-start gap-3 cursor-pointer">
+                  <input type="checkbox" id="fPdpa" required class="mt-1 w-4 h-4 rounded accent-brandBlue shrink-0" />
+                  <span class="text-xs sm:text-sm text-ink leading-relaxed">
+                    ข้าพเจ้ายินยอมให้<strong>สโมสรนักศึกษาคณะเศรษฐศาสตร์ มหาวิทยาลัยเชียงใหม่</strong> เก็บ รวบรวม ใช้ข้อมูลส่วนบุคคล และนำภาพถ่ายหรือวิดีโอภายในงานไปใช้เพื่อการประชาสัมพันธ์และกิจกรรมภายใต้สโมสรฯ ตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA)
+                    <button type="button" onclick="openPdpaModal()" class="ml-1 text-brandBlue underline hover:text-brandIndigo font-semibold">
+                      อ่านรายละเอียดนโยบาย PDPA
+                    </button>
+                  </span>
+                </label>
+                <p id="err-fPdpa" class="hidden text-xs text-rose-600 mt-2 ml-7"></p>
+              </div>
+            </form>
+          </section>
+
+          <!-- =============================================================== -->
+          <!-- STEP 3A: REVIEW PANEL                                           -->
+          <!-- =============================================================== -->
+          <section id="step3ReviewPane" class="hidden pearl-card pearl-card-prism p-5 sm:p-7 space-y-5">
+            <div class="pb-4 border-b border-iceBorder">
+              <div class="text-xs font-semibold text-brandBlue">ขั้นตอนที่ 3</div>
+              <h2 class="text-lg sm:text-xl font-bold text-ink mt-0.5">ตรวจสอบข้อมูลก่อนยืนยันการลงทะเบียน</h2>
+              <p class="text-xs sm:text-sm text-slateBlue mt-1">
+                กรุณาตรวจสอบข้อมูลของท่านให้ถูกต้อง ระบบจะบันทึกข้อมูลลง Google Sheets และจัดส่ง E-Ticket ทันที
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-iceBorder overflow-hidden">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <tbody id="reviewTableBody" class="divide-y divide-iceBorder"></tbody>
+              </table>
+            </div>
+
+            <div class="rounded-xl p-4 bg-[#F4F7FE] border border-[#C9D7F5] flex items-start gap-3 text-xs sm:text-sm text-slateBlue">
+              <svg class="w-5 h-5 text-brandBlue shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <p>
+                ระบบจะจัดส่ง E-Ticket ไปยังทั้ง <strong class="text-ink">Gmail กล่องจดหมายหลัก</strong> และ <strong class="text-ink">CMU Mail</strong> ภายใต้ชื่อผู้ส่ง <strong class="text-brandBlue">สโมสรนักศึกษาคณะเศรษฐศาสตร์ มหาวิทยาลัยเชียงใหม่</strong>
+              </p>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- RIGHT STICKY COLUMN (~34% = 4 Cols): BOOKING SUMMARY -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-32">
+          <div class="pearl-card p-5 space-y-4">
+            <div class="pb-3 border-b border-iceBorder flex items-center justify-between">
+              <h3 class="text-sm font-bold text-ink">สรุปรายการจองบัตร</h3>
+              <span class="text-[11px] text-slateBlue font-medium">Booking Summary</span>
+            </div>
+
+            <!-- Mini Aurora Poster + Event Info -->
+            <div class="flex items-center gap-3.5">
+              <div class="w-16 h-20 rounded-xl bg-gradient-to-br from-midnight via-sapphire to-periwinkle border border-iceBorder flex flex-col items-center justify-center text-center p-1.5 shrink-0">
+                <span class="font-display text-[8px] tracking-widest text-blue-200">ECON</span>
+                <span class="font-display text-[11px] font-bold text-white leading-tight">AURORA</span>
+                <span class="text-[8px] text-sky-200 mt-1">6 FEB 25</span>
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-ink truncate">ECON AURORA NIGHT</div>
+                <div class="text-xs text-slateBlue mt-0.5">6 กุมภาพันธ์ 2568 • 17:30 น.</div>
+                <div class="text-xs text-slateBlue truncate">The Auditorium คณะเศรษฐศาสตร์</div>
+              </div>
+            </div>
+
+            <!-- Summary Rows -->
+            <div class="space-y-2.5 py-3 border-y border-iceBorder text-xs sm:text-sm">
+              <div class="flex justify-between gap-2">
+                <span class="text-slateBlue">ประเภทบัตร</span>
+                <span class="font-semibold text-ink text-right">บัตรเข้าชมทั่วไป (Free Seating)</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-slateBlue">จำนวน</span>
+                <span class="font-semibold text-brandBlue text-right">1 สิทธิ์ (จำกัด 1 ท่าน / 1 สิทธิ์)</span>
+              </div>
+              <div class="text-[11px] text-slateBlue bg-iceSurface rounded-lg px-2.5 py-1.5 border border-iceBorder">
+                ไม่สามารถเพิ่มจำนวนบัตรได้ — ระบบจำกัด 1 สิทธิ์ต่อท่าน
+              </div>
+            </div>
+
+            <!-- Total -->
+            <div class="flex items-baseline justify-between">
+              <span class="text-sm font-semibold text-ink">ยอดชำระทั้งหมด</span>
+              <span class="text-lg font-bold text-brandBlue">0 บาท (เข้าชมฟรี)</span>
+            </div>
+
+            <!-- Contextual Buttons -->
+            <div id="summaryButtons" class="space-y-2.5 pt-1"></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- STEP 3B: E-TICKET ISSUED VIEW (FULL WIDTH, NO REGISTER ANOTHER)     -->
+      <!-- =================================================================== -->
+      <section id="step3TicketPane" class="hidden max-w-4xl mx-auto space-y-6">
+        <!-- Starlight Success Header -->
+        <div class="text-center space-y-2">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-teal-700 text-xs sm:text-sm font-semibold">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>ลงทะเบียนสำเร็จ! นี่คือ E-Ticket ของคุณ</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ink">บัตรเข้าร่วมงาน ECON AURORA NIGHT</h2>
+          <div class="inline-flex flex-wrap items-center justify-center gap-1.5 px-4 py-2 rounded-2xl bg-white border border-iceBorder text-xs text-slateBlue shadow-sm">
+            <svg class="w-4 h-4 text-brandBlue shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span>จัดส่งไปยัง <strong id="tkGmailPill" class="text-ink"></strong> และ <strong id="tkCmuPill" class="text-brandBlue"></strong> ภายใต้ชื่อ <strong>สโมสรนักศึกษาคณะเศรษฐศาสตร์ มหาวิทยาลัยเชียงใหม่</strong></span>
+          </div>
+        </div>
+
+        <!-- SCALLOPED-EDGE MIDNIGHT CELESTIAL E-TICKET -->
+        <div class="ticket-outer p-3 sm:p-4">
+          <div class="ticket-cut-top"></div>
+          <div class="ticket-cut-bottom"></div>
+          <div class="ticket-scallop-l">
+            <span class="scallop-dot"></span><span class="scallop-dot"></span><span class="scallop-dot"></span><span class="scallop-dot"></span><span class="scallop-dot"></span><span class="scallop-dot"></span>
+          </div>
+          <div class="ticket-scallop-r">
+            <span class="scallop-dot"></span><span class="scallop-dot"></span><span class="scallop-dot"></span><span class="scallop-dot"></span><span class="scallop-dot"></span><span class="scallop-dot"></span>
+          </div>
+
+          <div class="relative rounded-xl border border-blue-200/35 p-1 overflow-hidden">
+            <!-- Ticket Celestial Background SVG -->
+            <svg class="absolute inset-0 w-full h-full object-cover pointer-events-none" viewBox="0 0 920 360" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="tkSky" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0A1229"/>
+                  <stop offset="50%" stop-color="#182A5B"/>
+                  <stop offset="100%" stop-color="#273D7A"/>
+                </linearGradient>
+                <linearGradient id="tkBeam" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+                  <stop offset="45%" stop-color="#CFE0FF" stop-opacity="0.34"/>
+                  <stop offset="80%" stop-color="#FFFFFF" stop-opacity="0.42"/>
+                  <stop offset="100%" stop-color="#A5F3FC" stop-opacity="0"/>
+                </linearGradient>
+                <radialGradient id="tkPrism" cx="35%" cy="28%" r="55%">
+                  <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.35"/>
+                  <stop offset="50%" stop-color="#DDD6FE" stop-opacity="0.16"/>
+                  <stop offset="82%" stop-color="#FBCFE8" stop-opacity="0.1"/>
+                  <stop offset="100%" stop-color="#0A1229" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="920" height="360" fill="url(#tkSky)"/>
+              <rect width="920" height="360" fill="url(#tkPrism)"/>
+              <!-- Vertical Silver-White Light Beams -->
+              <rect x="110" y="0" width="24" height="360" fill="url(#tkBeam)"/>
+              <rect x="148" y="0" width="6" height="360" fill="url(#tkBeam)"/>
+              <rect x="520" y="0" width="20" height="360" fill="url(#tkBeam)"/>
+              <rect x="554" y="0" width="5" height="360" fill="url(#tkBeam)"/>
+              <!-- Mountain & Castle Silhouette -->
+              <path d="M0,360 L0,295 L88,244 L166,282 L248,252 L346,298 L468,272 L578,296 L640,256 L660,256 L660,224 L674,202 L688,224 L688,248 L706,248 L706,214 L720,188 L734,214 L734,264 L795,286 L920,268 L920,360 Z" fill="#070D1F" fill-opacity="0.78"/>
+            </svg>
+
+            <!-- Ticket Grid Content -->
+            <div class="relative z-10 border border-blue-200/25 rounded-lg grid grid-cols-1 md:grid-cols-[1fr_235px]">
+              <!-- Left Main Ticket Area -->
+              <div class="p-5 sm:p-7 flex flex-col justify-between gap-4">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <div class="text-[11px] text-blue-200/90 font-medium">สโมสรนักศึกษาคณะเศรษฐศาสตร์ มหาวิทยาลัยเชียงใหม่</div>
+                    <div class="font-display text-2xl sm:text-4xl font-black celestial-title tracking-wider mt-0.5">ECON AURORA</div>
+                    <div class="flex items-center gap-2 text-xs tracking-[0.26em] text-blue-100/90 mt-1">
+                      <svg class="w-3 h-3 text-sky-200" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1z"/></svg>
+                      <span>SEAT TICKET</span>
+                      <svg class="w-3 h-3 text-blue-200" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1z"/></svg>
+                    </div>
+                  </div>
+                  <!-- Subtle Snowflake / Star Ornament -->
+                  <svg class="w-8 h-8 text-blue-200/60 shrink-0 hidden sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                    <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </div>
+
+                <!-- Attendee Details -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-midnight/70 backdrop-blur-md rounded-xl p-4 border border-blue-200/25 text-xs sm:text-sm">
+                  <div>
+                    <div class="text-[11px] text-blue-200/75">ชื่อ-นามสกุลผู้เข้าร่วมงาน</div>
+                    <div id="tkFullName" class="font-bold text-white text-sm sm:text-base truncate">-</div>
+                  </div>
+                  <div>
+                    <div class="text-[11px] text-blue-200/75">รหัสนักศึกษา</div>
+                    <div id="tkStudentId" class="font-mono font-bold text-sky-200 text-sm sm:text-base">-</div>
+                  </div>
+                  <div>
+                    <div class="text-[11px] text-blue-200/75">คณะ และชั้นปี</div>
+                    <div id="tkFacultyYear" class="text-blue-100 truncate">-</div>
+                  </div>
+                  <div>
+                    <div class="text-[11px] text-blue-200/75">วันแสดงและสถานที่</div>
+                    <div class="text-blue-100">6 FEB 2025 • THE AUDITORIUM</div>
+                  </div>
+                </div>
+
+                <!-- Bottom Strip -->
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-midnight font-bold text-xs sm:text-sm shadow">
+                    <span class="font-serif italic font-normal text-brandBlue">Seat:</span>
+                    <span>FREE SEATING</span>
+                  </div>
+                  <span class="text-[11px] text-blue-200/85">แสดง E-Ticket นี้หน้าประตูเข้างาน (1 สิทธิ์/ท่าน)</span>
+                </div>
+              </div>
+
+              <!-- Right Perforated Vertical Barcode Stub -->
+              <div class="border-t md:border-t-0 md:border-l-2 border-dashed border-blue-200/35 p-5 flex flex-col items-center justify-between gap-4 bg-midnight/65">
+                <div class="w-full flex items-center justify-between text-blue-200/70">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1z"/></svg>
+                  <svg class="w-3.5 h-3.5 text-sky-200" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1z"/></svg>
+                </div>
+
+                <div class="flex items-center justify-center gap-3 my-1">
+                  <svg id="tkBarcodeSvg" class="w-24 h-32" viewBox="0 0 100 140" aria-label="บาร์โค้ด E-Ticket"></svg>
+                  <div class="text-[11px] tracking-[0.22em] text-blue-200 font-display uppercase" style="writing-mode: vertical-rl; transform: rotate(180deg);">
+                    STUB • ECON AURORA
+                  </div>
+                </div>
+
+                <div class="w-full text-center px-3 py-2 rounded-xl bg-gradient-to-r from-blue-400/20 via-indigo-400/25 to-sky-300/20 border border-blue-200/50">
+                  <div class="text-[10px] text-sky-200 font-semibold tracking-wider">LUCKY SEAT CODE</div>
+                  <div id="tkLuckyCode" class="font-mono font-bold text-sm sm:text-base text-white tracking-wider">EA-2025-0001</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons (Strictly NO Register Another Button) -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+          <button type="button" onclick="downloadTicketPNG()" class="btn-celestial w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm sm:text-base">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            <span>ดาวน์โหลด E-Ticket (รูปภาพ PNG)</span>
+          </button>
+          <button type="button" onclick="showLandingView()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white hover:bg-iceSurface border border-iceBorder text-ink font-semibold text-sm sm:text-base transition shadow-sm">
+            กลับสู่หน้าแรก
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="py-7 border-t border-iceBorder bg-white/70 text-center text-xs text-slateBlue px-4 mt-auto">
+    <p class="text-ink font-semibold">สโมสรนักศึกษาคณะเศรษฐศาสตร์ มหาวิทยาลัยเชียงใหม่</p>
+    <p class="mt-1">Econ-Ticket • ECON AURORA NIGHT 2025 — A New Light, A New Beginning</p>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: MY TICKET LOOKUP (ตรวจสอบบัตรของฉัน)                           -->
+  <!-- ===================================================================== -->
+  <div id="lookupModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-midnight/70 backdrop-blur-sm p-4">
+    <div class="pearl-card pearl-card-prism max-w-md w-full p-6 sm:p-7 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-iceBorder">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-brandBlue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <h3 class="text-base sm:text-lg font-bold text-ink">ตรวจสอบบัตรของฉัน</h3>
+        </div>
+        <button type="button" onclick="closeLookupModal()" class="w-8 h-8 rounded-full bg-iceSurface hover:bg-blue-100 text-slateBlue flex items-center justify-center" aria-label="ปิดหน้าต่าง">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slateBlue leading-relaxed">
+        กรอก <strong class="text-ink">รหัสนักศึกษา (9 หลัก)</strong> หรือ <strong class="text-ink">CMU Mail</strong> ที่ใช้ลงทะเบียน เพื่อเรียกดูและดาวน์โหลด E-Ticket เดิมของคุณ
+      </p>
+
+      <form id="lookupForm" class="space-y-4" novalidate>
+        <div>
+          <label for="lkKeyword" class="block text-xs sm:text-sm font-semibold text-ink mb-1.5">รหัสนักศึกษา หรือ CMU Mail</label>
+          <input type="text" id="lkKeyword" required placeholder="เช่น 661610001 หรือ firstname_l@cmu.ac.th" class="ttm-field w-full px-3.5 py-2.5 text-sm" />
+        </div>
+        <p id="lkError" class="hidden text-xs text-rose-600"></p>
+        <button type="submit" id="lkBtn" class="btn-celestial w-full py-3 rounded-xl font-bold text-sm">
+          ค้นหา E-Ticket
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: PDPA POLICY                                                    -->
+  <!-- ===================================================================== -->
+  <div id="pdpaModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-midnight/70 backdrop-blur-sm p-4">
+    <div class="pearl-card pearl-card-prism max-w-lg w-full p-6 sm:p-7 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-iceBorder">
+        <h3 class="text-base sm:text-lg font-bold text-ink">นโยบายคุ้มครองข้อมูลส่วนบุคคล (PDPA)</h3>
+        <button type="button" onclick="closePdpaModal()" class="w-8 h-8 rounded-full bg-iceSurface hover:bg-blue-100 text-slateBlue flex items-center justify-center" aria-label="ปิดหน้าต่าง">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="space-y-3 text-xs sm:text-sm text-slateBlue leading-relaxed">
+        <p><strong class="text-ink">1. วัตถุประสงค์การเก็บข้อมูล:</strong> สโมสรนักศึกษาคณะเศรษฐศาสตร์ มหาวิทยาลัยเชียงใหม่ เก็บรวบรวมข้อมูล ชื่อ-นามสกุล, รหัสนักศึกษา, คณะ, ชั้นปี, อีเมล (Gmail และ CMU Mail), อาการแพ้ และโรคประจำตัว เพื่อใช้ในการลงทะเบียนเข้างาน การดูแลความปลอดภัย การจัดส่ง E-Ticket และการสุ่มรางวัล Lucky Seat</p>
+        <p><strong class="text-ink">2. การบันทึกภาพและวิดีโอ:</strong> ภายในกิจกรรม Econ Aurora Night จะมีการบันทึกภาพถ่ายและวิดีโอ เพื่อนำไปใช้ในการประชาสัมพันธ์และกิจกรรมภายใต้สโมสรนักศึกษาคณะเศรษฐศาสตร์ มหาวิทยาลัยเชียงใหม่ ต่อไป</p>
+        <p><strong class="text-ink">3. การรักษาความปลอดภัยของข้อมูล:</strong> ข้อมูลส่วนบุคคลทั้งหมดจะถูกจัดเก็บอย่างปลอดภัยและใช้เพื่อการดำเนินงานของกิจกรรมนี้เท่านั้น</p>
+      </div>
+      <div class="mt-6 text-center">
+        <button type="button" onclick="closePdpaModal()" class="btn-celestial px-8 py-2.5 rounded-xl font-bold text-sm">
+          รับทราบและปิดหน้าต่าง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT                                                -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEY = "econ_aurora_celestial_v4";
+
+    let currentStep = 1;
+    let pendingPayload = null;
+    let activeTicket = null;
+    let duplicateTicket = null;
+    let queueTimer = null;
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      initHeroStarfield();
+      renderAuditoriumStageMap();
+
+      document.getElementById("fFaculty").addEventListener("change", (e) => {
+        const wrap = document.getElementById("otherFacultyWrap");
+        if (e.target.value === "อื่นๆ") {
+          wrap.classList.remove("hidden");
+          document.getElementById("fOtherFaculty").focus();
+        } else {
+          wrap.classList.add("hidden");
+        }
+      });
+
+      document.getElementById("fStudentId").addEventListener("input", (e) => {
+        e.target.value = e.target.value.replace(/\D/g, "").slice(0, 9);
+      });
+
+      document.getElementById("lookupForm").addEventListener("submit", handleLookupSubmit);
+    });
+
+    // =========================================================================
+    // HERO TWINKLING STARLIGHT CANVAS
+    // =========================================================================
+    function initHeroStarfield() {
+      const canvas = document.getElementById("heroStarCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let stars = [];
+
+      function resize() {
+        const parent = canvas.parentElement;
+        canvas.width = parent.offsetWidth;
+        canvas.height = parent.offsetHeight;
+        stars = Array.from({ length: 85 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.45 + 0.35,
+          a: Math.random(),
+          da: (Math.random() * 0.014 + 0.004) * (Math.random() < 0.5 ? 1 : -1),
+          color: Math.random() < 0.55 ? "255, 255, 255" : (Math.random() < 0.6 ? "207, 224, 255" : "165, 243, 252")
+        }));
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const s of stars) {
+          s.a += s.da;
+          if (s.a <= 0.1 || s.a >= 0.95) s.da *= -1;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${s.color}, ${s.a.toFixed(2)})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener("resize", resize);
+      resize();
+      animate();
+    }
+
+    // =========================================================================
+    // LANDING TABS & NAVIGATION
+    // =========================================================================
+    function switchInfoTab(tabKey) {
+      ["desc", "terms", "highlight"].forEach((k) => {
+        const btn = document.getElementById(`tabBtn-${k}`);
+        const pane = document.getElementById(`tabPane-${k}`);
+        const active = k === tabKey;
+        pane.classList.toggle("hidden", !active);
+        btn.className = active
+          ? "info-tab-btn px-4 sm:px-6 py-3.5 text-sm font-semibold border-b-2 border-brandBlue text-brandBlue whitespace-nowrap transition"
+          : "info-tab-btn px-4 sm:px-6 py-3.5 text-sm font-medium border-b-2 border-transparent text-slateBlue hover:text-ink whitespace-nowrap transition";
+      });
+    }
+
+    function showLandingView() {
+      document.getElementById("bookingView").classList.add("hidden");
+      document.getElementById("landingView").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function scrollToDetails() {
+      showLandingView();
+      setTimeout(() => {
+        const el = document.getElementById("detailsSection");
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    }
+
+    function openStageDirectly() {
+      document.getElementById("landingView").classList.add("hidden");
+      document.getElementById("bookingView").classList.remove("hidden");
+      goToBookingStep(1);
+    }
+
+    // =========================================================================
+    // VIRTUAL QUEUE TRANSITION (1.4s)
+    // =========================================================================
+    function startBookingFlow() {
+      const modal = document.getElementById("virtualQueueModal");
+      const bar = document.getElementById("queueBar");
+      const pct = document.getElementById("queuePct");
+      const msg = document.getElementById("queueMsg");
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      bar.style.width = "0%";
+      pct.textContent = "0%";
+      msg.textContent = "กำลังตรวจสอบสิทธิ์เข้าชมงาน...";
+
+      const start = Date.now();
+      const duration = 1400;
+      clearInterval(queueTimer);
+
+      queueTimer = setInterval(() => {
+        const p = Math.min(100, Math.round(((Date.now() - start) / duration) * 100));
+        bar.style.width = p + "%";
+        pct.textContent = p + "%";
+        if (p > 60) msg.textContent = "กำลังเปิดผังเวที The Auditorium...";
+        if (p >= 100) {
+          clearInterval(queueTimer);
+          setTimeout(skipVirtualQueue, 80);
+        }
+      }, 30);
+    }
+
+    function skipVirtualQueue() {
+      clearInterval(queueTimer);
+      const modal = document.getElementById("virtualQueueModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.getElementById("landingView").classList.add("hidden");
+      document.getElementById("bookingView").classList.remove("hidden");
+      goToBookingStep(1);
+    }
+
+    // =========================================================================
+    // 3-STEP BOOKING FLOW CONTROLLER
+    // =========================================================================
+    function goToBookingStep(step, isTicketIssued = false) {
+      currentStep = step;
+      const twoCol = document.getElementById("twoColBooking");
+      const ticketPane = document.getElementById("step3TicketPane");
+
+      if (step === 3 && isTicketIssued) {
+        twoCol.classList.add("hidden");
+        ticketPane.classList.remove("hidden");
+      } else {
+        twoCol.classList.remove("hidden");
+        ticketPane.classList.add("hidden");
+        document.getElementById("step1Pane").classList.toggle("hidden", step !== 1);
+        document.getElementById("step2Pane").classList.toggle("hidden", step !== 2);
+        document.getElementById("step3ReviewPane").classList.toggle("hidden", step !== 3);
+      }
+
+      // Update Sticky 3-Step Progress Bar
+      [1, 2, 3].forEach((n) => {
+        const li = document.getElementById(`progStep${n}`);
+        const num = li.querySelector(".p-num");
+        const txt = li.querySelector(".p-txt");
+
+        if (n < step || (n === 3 && isTicketIssued)) {
+          num.className = "p-num w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center shrink-0 bg-teal-600 text-white";
+          num.innerHTML = `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>`;
+          txt.className = "p-txt text-xs sm:text-sm font-semibold text-teal-700 truncate";
+        } else if (n === step) {
+          num.className = "p-num w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center shrink-0 bg-brandBlue text-white";
+          num.textContent = n;
+          txt.className = "p-txt text-xs sm:text-sm font-bold text-ink truncate";
+        } else {
+          num.className = "p-num w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center shrink-0 bg-iceSurface border border-iceBorder text-slateBlue";
+          num.textContent = n;
+          txt.className = "p-txt text-xs sm:text-sm font-medium text-slateBlue truncate";
+        }
+      });
+
+      // Update Right Sticky Summary Contextual Buttons
+      const box = document.getElementById("summaryButtons");
+      if (step === 1) {
+        box.innerHTML = `
+          <button type="button" onclick="goToBookingStep(2)" class="btn-celestial w-full py-3 rounded-xl font-bold text-sm">
+            ยืนยันสิทธิ์ 1 ที่นั่งและกรอกข้อมูล
+          </button>
+          <button type="button" onclick="showLandingView()" class="w-full py-2.5 rounded-xl bg-iceSurface hover:bg-blue-100/70 border border-iceBorder text-xs font-semibold text-slateBlue transition">
+            กลับหน้าแรกอีเวนต์
+          </button>
+        `;
+      } else if (step === 2) {
+        box.innerHTML = `
+          <button type="button" onclick="validateAndReview()" class="btn-celestial w-full py-3 rounded-xl font-bold text-sm">
+            ตรวจสอบข้อมูลก่อนยืนยัน
+          </button>
+          <button type="button" onclick="goToBookingStep(1)" class="w-full py-2.5 rounded-xl bg-iceSurface hover:bg-blue-100/70 border border-iceBorder text-xs font-semibold text-slateBlue transition">
+            ย้อนกลับไปดูผังเวที
+          </button>
+        `;
+      } else if (step === 3 && !isTicketIssued) {
+        box.innerHTML = `
+          <button type="button" id="finalSubmitBtn" onclick="submitRegistration()" class="btn-celestial w-full py-3 rounded-xl font-bold text-sm">
+            ยืนยันการลงทะเบียนรับ E-Ticket
+          </button>
+          <button type="button" onclick="goToBookingStep(2)" class="w-full py-2.5 rounded-xl bg-iceSurface hover:bg-blue-100/70 border border-iceBorder text-xs font-semibold text-slateBlue transition">
+            แก้ไขข้อมูล
+          </button>
+        `;
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // INTERACTIVE AUDITORIUM STAGE MAP (EXACT GEOMETRY, ZERO GROUP NAMES)
+    // =========================================================================
+    function renderAuditoriumStageMap() {
+      const svg = document.getElementById("auditoriumSvg");
+      const ns = "http://www.w3.org/2000/svg";
+      const tip = document.getElementById("stageTooltip");
+
+      function el(tag, attrs = {}, parent = svg) {
+        const node = document.createElementNS(ns, tag);
+        for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+        parent.appendChild(node);
+        return node;
+      }
+
+      const defs = el("defs");
+      defs.innerHTML = `
+        <linearGradient id="stageBlueGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#1E3A8A"/>
+          <stop offset="50%" stop-color="#3B5BDB"/>
+          <stop offset="100%" stop-color="#5B6CF6"/>
+        </linearGradient>
+        <filter id="stageGlow" x="-10%" y="-20%" width="120%" height="150%">
+          <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#2B4ACB" flood-opacity="0.28"/>
+        </filter>
+      `;
+
+      // Top Notched Trapezoid STAGE
+      el("polygon", {
+        points: "375,18 725,18 705,44 750,44 700,106 400,106 350,44 395,44",
+        fill: "url(#stageBlueGrad)",
+        stroke: "#CFE0FF",
+        "stroke-width": "1.5",
+        filter: "url(#stageGlow)"
+      });
+      const stTxt = el("text", {
+        x: "550", y: "72",
+        "text-anchor": "middle",
+        fill: "#FFFFFF",
+        "font-size": "24",
+        "font-weight": "700",
+        "letter-spacing": "6",
+        "font-family": "Prompt, sans-serif"
+      });
+      stTxt.textContent = "STAGE";
+
+      function showTip(e) {
+        tip.classList.remove("hidden");
+        const x = Math.min(window.innerWidth - 320, Math.max(12, e.clientX - 150));
+        const y = Math.max(12, e.clientY - 46);
+        tip.style.left = x + "px";
+        tip.style.top = y + "px";
+      }
+      function hideTip() {
+        tip.classList.add("hidden");
+      }
+
+      function addSeat(parent, x, y, fill) {
+        const r = el("rect", {
+          x, y, width: 13, height: 13, rx: 3.5,
+          fill,
+          class: "seat-dot",
+          stroke: "#FFFFFF",
+          "stroke-width": "0.8"
+        }, parent);
+        r.addEventListener("mousemove", showTip);
+        r.addEventListener("mouseleave", hideTip);
+        r.addEventListener("click", (e) => {
+          showTip(e);
+          setTimeout(hideTip, 2200);
+        });
+      }
+
+      // 1. Front 3 Cluster Blocks (3 rows each) — Soft Periwinkle
+      const frontG = el("g");
+      [
+        { cx: 468, rows: [3, 4, 4] },
+        { cx: 550, rows: [3, 3, 4] },
+        { cx: 632, rows: [3, 4, 4] }
+      ].forEach((b) => {
+        b.rows.forEach((cnt, rIdx) => {
+          const sx = b.cx - (cnt * 16 - 3) / 2;
+          for (let i = 0; i < cnt; i++) addSeat(frontG, sx + i * 16, 136 + rIdx * 17, "#6C83F7");
+        });
+      });
+
+      // 2. Main Center Upper-Mid Trapezoid (5 widening rows) — Sky Blue
+      const centerG = el("g");
+      [14, 16, 18, 21, 21].forEach((cnt, rIdx) => {
+        const sx = 550 - (cnt * 16 - 3) / 2;
+        for (let i = 0; i < cnt; i++) addSeat(centerG, sx + i * 16, 212 + rIdx * 18, "#88A8F9");
+      });
+
+      // 3. Main Center Lower-Mid Block (3 widening rows) — Soft Lilac-Blue
+      [21, 23, 24].forEach((cnt, rIdx) => {
+        const sx = 550 - (cnt * 16 - 3) / 2;
+        for (let i = 0; i < cnt; i++) addSeat(centerG, sx + i * 16, 326 + rIdx * 18, "#A5B4FC");
+      });
+
+      // 4. Rear 2 Rows with walkway gaps — Silver-Ice Blue
+      for (let i = 0; i < 24; i++) {
+        if (i === 11 || i === 12) continue;
+        addSeat(centerG, 358 + i * 16, 408, "#93C5FD");
+      }
+      for (let i = 0; i < 22; i++) {
+        if (i === 4 || i === 10 || i === 11 || i === 17) continue;
+        addSeat(centerG, 374 + i * 16, 427, "#93C5FD");
+      }
+
+      // 5. Angled Left Wing (Top 3-row small block + 3 slanted blocks below)
+      const leftW = el("g", { transform: "translate(135, 118) rotate(15)" });
+      [5, 5, 6].forEach((cnt, rIdx) => {
+        for (let i = 0; i < cnt; i++) addSeat(leftW, i * 17, rIdx * 17, "#7DD3FC");
+      });
+      for (let r = 0; r < 6; r++) {
+        for (let i = 0; i < 7; i++) addSeat(leftW, i * 17, 74 + r * 17, "#93C5FD");
+      }
+      [10, 10, 11, 12].forEach((cnt, rIdx) => {
+        for (let i = 0; i < cnt; i++) addSeat(leftW, i * 17, 196 + rIdx * 17, "#A5B4FC");
+      });
+
+      // 6. Angled Right Wing (Mirrored)
+      const rightW = el("g", { transform: "translate(965, 118) rotate(-15)" });
+      [5, 5, 6].forEach((cnt, rIdx) => {
+        for (let i = 0; i < cnt; i++) addSeat(rightW, -(i + 1) * 17, rIdx * 17, "#7DD3FC");
+      });
+      for (let r = 0; r < 6; r++) {
+        for (let i = 0; i < 7; i++) addSeat(rightW, -(i + 1) * 17, 74 + r * 17, "#93C5FD");
+      }
+      [10, 10, 11, 12].forEach((cnt, rIdx) => {
+        for (let i = 0; i < cnt; i++) addSeat(rightW, -(i + 1) * 17, 196 + rIdx * 17, "#A5B4FC");
+      });
+
+      const foot = el("text", {
+        x: "550", y: "532",
+        "text-anchor": "middle",
+        fill: "#475882",
+        "font-size": "13",
+        "font-weight": "600",
+        "font-family": "Prompt, sans-serif"
+      });
+      foot.textContent = "ทางเข้าหอประชุม — โซนที่นั่งทั้งหมดเป็นแบบ Free Seating";
+    }
+
+    // =========================================================================
+    // FORM VALIDATION & REVIEW
+    // =========================================================================
+    function quickFill(id, val) {
+      document.getElementById(id).value = val;
+      clearErr(id);
+    }
+
+    function setErr(id, msg) {
+      const node = document.getElementById(`err-${id}`);
+      if (node) { node.textContent = msg; node.classList.remove("hidden"); }
+    }
+    function clearErr(id) {
+      const node = document.getElementById(`err-${id}`);
+      if (node) node.classList.add("hidden");
+    }
+
+    function validateAndReview() {
+      ["fFullName", "fStudentId", "fFaculty", "fYear", "fGmail", "fCmuMail", "fAllergies", "fMedical", "fPdpa"].forEach(clearErr);
+      document.getElementById("duplicateBanner").classList.add("hidden");
+
+      let ok = true;
+      const fullName = document.getElementById("fFullName").value.trim();
+      if (!fullName) { setErr("fFullName", "กรุณากรอกชื่อ-นามสกุล"); ok = false; }
+
+      const studentId = document.getElementById("fStudentId").value.trim();
+      if (!/^\d{9}$/.test(studentId)) { setErr("fStudentId", "กรุณากรอกรหัสนักศึกษาเป็นตัวเลข 9 หลัก"); ok = false; }
+
+      let faculty = document.getElementById("fFaculty").value;
+      if (faculty === "อื่นๆ") {
+        const other = document.getElementById("fOtherFaculty").value.trim();
+        if (!other) { setErr("fFaculty", "กรุณาระบุชื่อคณะหรือหน่วยงานที่สังกัด"); ok = false; }
+        else faculty = other;
+      }
+
+      const yearChecked = document.querySelector('input[name="fYear"]:checked');
+      const yearOfStudy = yearChecked ? yearChecked.value : "";
+      if (!yearOfStudy) { setErr("fYear", "กรุณาเลือกชั้นปีที่กำลังศึกษา"); ok = false; }
+
+      const gmail = document.getElementById("fGmail").value.trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(gmail)) { setErr("fGmail", "กรุณากรอกอีเมลหลัก Gmail ให้ถูกต้อง"); ok = false; }
+
+      const cmuMail = document.getElementById("fCmuMail").value.trim().toLowerCase();
+      if (!/^[^\s@]+@cmu\.ac\.th$/i.test(cmuMail)) { setErr("fCmuMail", "อีเมลมหาวิทยาลัยต้องลงท้ายด้วย @cmu.ac.th เท่านั้น"); ok = false; }
+
+      const allergies = document.getElementById("fAllergies").value.trim();
+      if (!allergies) { setErr("fAllergies", "กรุณาระบุอาการแพ้ หรือกดปุ่ม ไม่มีอาการแพ้"); ok = false; }
+
+      const medicalConditions = document.getElementById("fMedical").value.trim();
+      if (!medicalConditions) { setErr("fMedical", "กรุณาระบุโรคประจำตัว หรือกดปุ่ม ไม่มีโรคประจำตัว"); ok = false; }
+
+      if (!document.getElementById("fPdpa").checked) {
+        setErr("fPdpa", "กรุณายินยอมนโยบายคุ้มครองข้อมูลส่วนบุคคล (PDPA) ก่อนดำเนินการต่อ"); ok = false;
+      }
+
+      if (!ok) {
+        showToast("กรุณากรอกข้อมูลให้ครบถ้วนและถูกต้อง", "error");
+        return;
+      }
+
+      pendingPayload = {
+        fullName, studentId, faculty, yearOfStudy, gmail, cmuMail, allergies, medicalConditions,
+        pdpaConsent: "ยินยอม (PDPA)"
+      };
+
+      const rows = [
+        ["ชื่อ-นามสกุล", fullName],
+        ["รหัสนักศึกษา", studentId],
+        ["คณะที่สังกัด", faculty],
+        ["ชั้นปีที่กำลังศึกษา", yearOfStudy],
+        ["อีเมลหลัก (Gmail)", gmail],
+        ["อีเมลมหาวิทยาลัย (CMU Mail)", cmuMail],
+        ["อาการแพ้", allergies],
+        ["โรคประจำตัว", medicalConditions],
+        ["การยินยอม PDPA", "ยินยอมตามนโยบายคุ้มครองข้อมูลส่วนบุคคล"]
+      ];
+
+      document.getElementById("reviewTableBody").innerHTML = rows.map(([k, v]) => `
+        <tr class="bg-white">
+          <th class="w-2/5 px-4 py-3 font-semibold text-slateBlue bg-iceSurface align-top">${k}</th>
+          <td class="px-4 py-3 font-medium text-ink break-words">${escapeHtml(v)}</td>
+        </tr>
+      `).join("");
+
+      goToBookingStep(3, false);
+    }
+
+    // =========================================================================
+    // SUBMIT REGISTRATION (APPS SCRIPT + LOCALSTORAGE FALLBACK)
+    // =========================================================================
+    function getLocalTickets() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+      catch { return []; }
+    }
+
+    function submitRegistration() {
+      if (!pendingPayload) return;
+      const btn = document.getElementById("finalSubmitBtn");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "กำลังบันทึกข้อมูลและออก E-Ticket...";
+      }
+
+      const restoreBtn = () => {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "ยืนยันการลงทะเบียนรับ E-Ticket";
+        }
+      };
+
+      const onSuccess = (res) => {
+        restoreBtn();
+        if (res && res.status === "duplicate") {
+          duplicateTicket = res.existingTicket || null;
+          document.getElementById("duplicateBanner").classList.remove("hidden");
+          goToBookingStep(2, false);
+          showToast("พบข้อมูลการลงทะเบียนซ้ำ (จำกัด 1 สิทธิ์ต่อท่าน)", "error");
+          return;
+        }
+        if (res && res.status === "success" && res.ticket) {
+          activeTicket = res.ticket;
+          renderTicket(activeTicket);
+          goToBookingStep(3, true);
+          showToast(`ออกบัตร E-Ticket รหัส ${activeTicket.ticketCode} สำเร็จ`, "success");
+          return;
+        }
+        showToast("ไม่สามารถบันทึกข้อมูลได้ กรุณาลองใหม่อีกครั้ง", "error");
+      };
+
+      const onFailure = () => {
+        restoreBtn();
+        showToast("เกิดข้อผิดพลาดในการเชื่อมต่อระบบ กรุณาลองใหม่อีกครั้ง", "error");
+      };
+
+      // Google Apps Script Execution
+      if (typeof google !== "undefined" && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler(onSuccess)
+          .withFailureHandler(onFailure)
+          .registerAttendee(pendingPayload);
+        return;
+      }
+
+      // Standalone Demo Mode (localStorage)
+      const list = getLocalTickets();
+      const dup = list.find((r) =>
+        r.studentId === pendingPayload.studentId ||
+        r.gmail.toLowerCase() === pendingPayload.gmail.toLowerCase() ||
+        r.cmuMail.toLowerCase() === pendingPayload.cmuMail.toLowerCase()
+      );
+      if (dup) {
+        onSuccess({ status: "duplicate", existingTicket: dup });
+        return;
+      }
+
+      const code = `EA-2025-${String(list.length + 1).padStart(4, "0")}`;
+      const record = {
+        timestamp: new Date().toLocaleString("th-TH"),
+        ticketCode: code,
+        ...pendingPayload
+      };
+      list.push(record);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+
+      setTimeout(() => onSuccess({ status: "success", ticket: record }), 300);
+    }
+
+    function openDuplicateTicket() {
+      if (!duplicateTicket) {
+        openLookupModal();
+        return;
+      }
+      activeTicket = duplicateTicket;
+      renderTicket(activeTicket);
+      goToBookingStep(3, true);
+    }
+
+    // =========================================================================
+    // MY TICKET LOOKUP MODAL
+    // =========================================================================
+    function openLookupModal() {
+      document.getElementById("lkError").classList.add("hidden");
+      const m = document.getElementById("lookupModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeLookupModal() {
+      const m = document.getElementById("lookupModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function handleLookupSubmit(e) {
+      e.preventDefault();
+      const keyword = document.getElementById("lkKeyword").value.trim().toLowerCase();
+      const errEl = document.getElementById("lkError");
+      const btn = document.getElementById("lkBtn");
+      errEl.classList.add("hidden");
+
+      if (!keyword) {
+        errEl.textContent = "กรุณากรอกรหัสนักศึกษา หรือ CMU Mail";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "กำลังค้นหา...";
+
+      const done = (res) => {
+        btn.disabled = false;
+        btn.textContent = "ค้นหา E-Ticket";
+        if (res && res.status === "found" && res.ticket) {
+          closeLookupModal();
+          activeTicket = res.ticket;
+          document.getElementById("landingView").classList.add("hidden");
+          document.getElementById("bookingView").classList.remove("hidden");
+          renderTicket(activeTicket);
+          goToBookingStep(3, true);
+          showToast(`พบข้อมูลบัตรรหัส ${activeTicket.ticketCode}`, "success");
+        } else {
+          errEl.textContent = "ไม่พบข้อมูลการลงทะเบียนสำหรับรหัสนักศึกษาหรืออีเมลนี้";
+          errEl.classList.remove("hidden");
+        }
+      };
+
+      if (typeof google !== "undefined" && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler(done)
+          .withFailureHandler(() => done({ status: "not_found" }))
+          .lookupTicket(keyword);
+        return;
+      }
+
+      const found = getLocalTickets().find(
+        (r) => r.studentId === keyword || r.cmuMail.toLowerCase() === keyword || r.gmail.toLowerCase() === keyword
+      );
+      done(found ? { status: "found", ticket: found } : { status: "not_found" });
+    }
+
+    // =========================================================================
+    // RENDER E-TICKET & HIGH-RES 1400x560 PNG DOWNLOAD
+    // =========================================================================
+    function renderTicket(rec) {
+      document.getElementById("tkFullName").textContent = rec.fullName;
+      document.getElementById("tkStudentId").textContent = rec.studentId;
+      document.getElementById("tkFacultyYear").textContent = `${rec.faculty} (${rec.yearOfStudy})`;
+      document.getElementById("tkLuckyCode").textContent = rec.ticketCode;
+      document.getElementById("tkGmailPill").textContent = rec.gmail;
+      document.getElementById("tkCmuPill").textContent = rec.cmuMail;
+
+      const svg = document.getElementById("tkBarcodeSvg");
+      let bars = "";
+      let y = 4;
+      const seed = rec.ticketCode + rec.studentId;
+      for (let i = 0; i < 34; i++) {
+        const ch = seed.charCodeAt(i % seed.length);
+        const h = ((ch + i * 7) % 3) + 1.5;
+        const gap = ((ch + i) % 2) + 1.8;
+        if (y + h < 136) {
+          bars += `<rect x="8" y="${y.toFixed(1)}" width="84" height="${h.toFixed(1)}" fill="rgba(240,247,255,0.92)" rx="0.8"/>`;
+        }
+        y += h + gap;
+      }
+      svg.innerHTML = bars;
+    }
+
+    function downloadTicketPNG() {
+      if (!activeTicket) return;
+      const rec = activeTicket;
+      const W = 1400, H = 560;
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      // Midnight Sapphire Sky Background
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, "#0A1229");
+      bg.addColorStop(0.5, "#172754");
+      bg.addColorStop(1, "#263B78");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Vertical Silver-White Light Pillars
+      const drawBeam = (x, w, alpha) => {
+        const g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, "rgba(255,255,255,0)");
+        g.addColorStop(0.45, `rgba(207,224,255,${alpha})`);
+        g.addColorStop(0.8, `rgba(255,255,255,${alpha * 1.15})`);
+        g.addColorStop(1, "rgba(165,243,252,0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(x, 0, w, H);
+      };
+      drawBeam(145, 36, 0.24);
+      drawBeam(196, 10, 0.34);
+      drawBeam(740, 30, 0.22);
+      drawBeam(785, 8, 0.32);
+
+      // Subtle Iridescent Cloud-Prism Glow
+      const prism = ctx.createRadialGradient(480, 140, 20, 480, 140, 460);
+      prism.addColorStop(0, "rgba(147, 197, 253, 0.32)");
+      prism.addColorStop(0.5, "rgba(221, 214, 254, 0.14)");
+      prism.addColorStop(0.8, "rgba(251, 207, 232, 0.08)");
+      prism.addColorStop(1, "rgba(10, 18, 41, 0)");
+      ctx.fillStyle = prism;
+      ctx.fillRect(0, 0, W, H);
+
+      // Mountain & Castle Silhouette
+      ctx.fillStyle = "rgba(7, 13, 31, 0.78)";
+      ctx.beginPath();
+      ctx.moveTo(0, H);
+      ctx.lineTo(0, 455);
+      ctx.lineTo(130, 382);
+      ctx.lineTo(245, 438);
+      ctx.lineTo(380, 392);
+      ctx.lineTo(525, 462);
+      ctx.lineTo(720, 424);
+      ctx.lineTo(880, 454);
+      ctx.lineTo(955, 392);
+      ctx.lineTo(990, 342);
+      ctx.lineTo(1025, 392);
+      ctx.lineTo(W, 430);
+      ctx.lineTo(W, H);
+      ctx.closePath();
+      ctx.fill();
+
+      // Ornate Double Silver-Blue Border
+      ctx.strokeStyle = "rgba(207, 224, 255, 0.58)";
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(24, 24, W - 48, H - 48);
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(34, 34, W - 68, H - 68);
+
+      // Perforated Tear Line
+      const stubX = 1035;
+      ctx.save();
+      ctx.setLineDash([9, 9]);
+      ctx.strokeStyle = "rgba(207, 224, 255, 0.55)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(stubX, 34);
+      ctx.lineTo(stubX, H - 34);
+      ctx.stroke();
+      ctx.restore();
+
+      // Scalloped Cutouts
+      ctx.fillStyle = "#EAF0FB";
+      ctx.beginPath(); ctx.arc(stubX, 0, 24, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(stubX, H, 24, 0, Math.PI * 2); ctx.fill();
+      for (let sy = 70; sy <= H - 70; sy += 70) {
+        ctx.beginPath(); ctx.arc(0, sy, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(W, sy, 11, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Typography
+      ctx.fillStyle = "#CFE0FF";
+      ctx.font = "500 17px Prompt, sans-serif";
+      ctx.fillText("สโมสรนักศึกษาคณะเศรษฐศาสตร์ มหาวิทยาลัยเชียงใหม่", 72, 86);
+
+      const tGrad = ctx.createLinearGradient(72, 110, 680, 175);
+      tGrad.addColorStop(0, "#FFFFFF");
+      tGrad.addColorStop(0.55, "#CFE0FF");
+      tGrad.addColorStop(1, "#FBCFE8");
+      ctx.fillStyle = tGrad;
+      ctx.font = "900 64px Georgia, serif";
+      ctx.fillText("ECON AURORA", 72, 162);
+
+      ctx.fillStyle = "#E0EEFF";
+      ctx.font = "500 18px Prompt, sans-serif";
+      ctx.fillText("SEAT TICKET   •   6 FEBRUARY 2025   •   THE AUDITORIUM", 72, 204);
+
+      // Attendee Details Box
+      ctx.fillStyle = "rgba(11, 19, 43, 0.72)";
+      ctx.fillRect(72, 232, 910, 188);
+      ctx.strokeStyle = "rgba(207, 224, 255, 0.35)";
+      ctx.strokeRect(72, 232, 910, 188);
+
+      ctx.fillStyle = "#93C5FD";
+      ctx.font = "500 15px Prompt, sans-serif";
+      ctx.fillText("ชื่อ-นามสกุลผู้เข้าร่วมงาน", 100, 270);
+      ctx.fillText("รหัสนักศึกษา", 560, 270);
+      ctx.fillText("คณะ และชั้นปี", 100, 354);
+      ctx.fillText("ประเภทที่นั่ง", 560, 354);
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "700 26px Prompt, sans-serif";
+      ctx.fillText(rec.fullName, 100, 306);
+      ctx.fillStyle = "#A5F3FC";
+      ctx.fillText(rec.studentId, 560, 306);
+
+      ctx.fillStyle = "#E0EEFF";
+      ctx.font = "500 20px Prompt, sans-serif";
+      ctx.fillText(`${rec.faculty} (${rec.yearOfStudy})`, 100, 388);
+      ctx.fillText("FREE SEATING (ไม่ล็อคที่นั่ง)", 560, 388);
+
+      // Bottom Left Pill
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath();
+      ctx.roundRect(72, 448, 300, 50, 25);
+      ctx.fill();
+      ctx.fillStyle = "#0B132B";
+      ctx.font = "700 19px Prompt, sans-serif";
+      ctx.fillText("Seat: FREE SEATING", 112, 480);
+
+      // Vertical Barcode
+      let by = 92;
+      const seed = rec.ticketCode + rec.studentId;
+      ctx.fillStyle = "rgba(240, 247, 255, 0.92)";
+      for (let i = 0; i < 46; i++) {
+        const ch = seed.charCodeAt(i % seed.length);
+        const bh = ((ch + i * 5) % 4) + 2;
+        const bgap = ((ch + i) % 3) + 3.5;
+        if (by + bh < 395) ctx.fillRect(1085, by, 175, bh);
+        by += bh + bgap;
+      }
+
+      // Vertical Stub Label
+      ctx.save();
+      ctx.translate(1310, 245);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillStyle = "#CFE0FF";
+      ctx.font = "600 16px Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.fillText("STUB  •  ECON AURORA", 0, 0);
+      ctx.restore();
+
+      // Lucky Seat Box
+      ctx.fillStyle = "rgba(147, 197, 253, 0.22)";
+      ctx.beginPath();
+      ctx.roundRect(1070, 434, 275, 68, 16);
+      ctx.fill();
+      ctx.strokeStyle = "#CFE0FF";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = "#A5F3FC";
+      ctx.font = "600 13px Prompt, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("LUCKY SEAT CODE", 1207, 458);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "700 24px monospace";
+      ctx.fillText(rec.ticketCode, 1207, 488);
+
+      const link = document.createElement("a");
+      link.download = `Econ-Aurora-Ticket-${rec.ticketCode}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("กำลังดาวน์โหลดรูปภาพ E-Ticket (PNG)", "success");
+    }
+
+    // =========================================================================
+    // MODALS & TOASTS
+    // =========================================================================
+    function openPdpaModal() {
+      const m = document.getElementById("pdpaModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+    function closePdpaModal() {
+      const m = document.getElementById("pdpaModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function showToast(msg, type = "info") {
+      const box = document.getElementById("toastContainer");
+      const div = document.createElement("div");
+      const styles = {
+        success: "bg-midnight text-white border-teal-400/60",
+        error: "bg-rose-950 text-rose-50 border-rose-400/60",
+        info: "bg-midnight text-blue-100 border-blue-300/50"
+      };
+      div.className = `pointer-events-auto px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium shadow-xl backdrop-blur-md transition-all duration-300 ${styles[type] || styles.info}`;
+      div.textContent = msg;
+      box.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = "0";
+        div.style.transform = "translateY(8px)";
+        setTimeout(() => div.remove(), 300);
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+  </script>
+</body>
+</html>
