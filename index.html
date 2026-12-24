@@ -21,7 +21,6 @@
       --text-main: #0F1A3A;
       --text-sub: #4A5B82;
       --text-muted: #7687AD;
-      --silver-glow: rgba(214, 228, 255, 0.72);
       --danger: #C93B5B;
       --danger-bg: #FFF1F4;
       --success: #1D7A5F;
@@ -696,21 +695,21 @@
       line-height: 1.5;
     }
 
-    /* ================= STAGE MAP (ARCHITECTURAL ICE BLUE, NO ZONE NAMES) ================= */
+    /* ================= STAGE MAP (MOBILE FIT, NO HORIZONTAL SCROLL) ================= */
     .stage-container {
       border-radius: 16px;
       background-color: #F4F8FF;
       background-image:
         linear-gradient(rgba(120, 149, 218, 0.12) 1px, transparent 1px),
         linear-gradient(90deg, rgba(120, 149, 218, 0.12) 1px, transparent 1px);
-      background-size: 22px 22px;
+      background-size: 20px 20px;
       border: 1px solid #D3E0F8;
-      padding: 24px 16px 26px;
-      overflow-x: auto;
+      padding: 14px 8px 16px;
+      overflow: hidden;
     }
     .stage-map-svg {
       width: 100%;
-      min-width: 640px;
+      max-width: 100%;
       height: auto;
       display: block;
       margin: 0 auto;
@@ -1192,6 +1191,7 @@
       .hero-title { font-size: 1.65rem; }
       .hero-meta-grid { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
+      .card { padding: 18px 16px; }
       .step-label { display: none; }
       .step-item.active .step-label { display: inline; font-size: 0.8rem; }
       .step-line { width: 24px; }
@@ -1237,7 +1237,7 @@
     </div>
   </header>
 
-  <!-- ================= VIEW 1: LANDING (THAI TICKET MAJOR STYLE) ================= -->
+  <!-- ================= VIEW 1: LANDING ================= -->
   <main id="view-landing" class="view-section active">
     <section class="hero-section">
       <div class="light-pillars" aria-hidden="true">
@@ -1539,6 +1539,12 @@
               </div>
 
               <div class="form-group">
+                <label class="form-label" for="phone">เบอร์โทรศัพท์ <span class="req">*</span></label>
+                <input id="phone" class="form-input" type="tel" inputmode="numeric" maxlength="10" placeholder="เช่น 0812345678" required />
+                <span id="err-phone" class="form-error">กรุณากรอกเบอร์โทรศัพท์ 9-10 หลัก (ขึ้นต้นด้วย 0)</span>
+              </div>
+
+              <div class="form-group">
                 <label class="form-label" for="faculty">คณะที่สังกัด <span class="req">*</span></label>
                 <select id="faculty" class="form-select" required onchange="toggleOtherFaculty()">
                   <option value="">-- เลือกคณะที่สังกัด --</option>
@@ -1571,7 +1577,7 @@
                 <span id="err-faculty" class="form-error">กรุณาเลือกคณะที่สังกัด</span>
               </div>
 
-              <div class="form-group" id="otherFacultyGroup" style="display:none;">
+              <div class="form-group full" id="otherFacultyGroup" style="display:none;">
                 <label class="form-label" for="otherFaculty">ระบุคณะ / หน่วยงาน <span class="req">*</span></label>
                 <input id="otherFaculty" class="form-input" type="text" placeholder="ระบุชื่อคณะหรือหน่วยงาน" />
                 <span id="err-otherFaculty" class="form-error">กรุณาระบุชื่อคณะหรือหน่วยงาน</span>
@@ -1811,11 +1817,11 @@
         </button>
       </div>
       <div class="modal-body">
-        <p>กรอกรหัสนักศึกษา 9 หลัก, อีเมล CMU Mail, Gmail หรือรหัส E-Ticket เพื่อเรียกดูบัตรเดิมของท่าน</p>
+        <p>กรอกรหัสนักศึกษา 9 หลัก, เบอร์โทร, อีเมล CMU Mail, Gmail หรือรหัส E-Ticket เพื่อเรียกดูบัตรเดิมของท่าน</p>
         <div id="lookupAlert" class="alert-box"></div>
         <div class="form-group" style="margin-bottom:16px;">
           <label class="form-label" for="lookupKeyword">ข้อมูลสำหรับค้นหา</label>
-          <input id="lookupKeyword" class="form-input" type="text" placeholder="เช่น 671610XXX หรือ firstname_s@cmu.ac.th" onkeydown="if(event.key==='Enter') runLookup()" />
+          <input id="lookupKeyword" class="form-input" type="text" placeholder="เช่น 671610XXX หรือ 0812345678" onkeydown="if(event.key==='Enter') runLookup()" />
         </div>
         <button type="button" id="btnRunLookup" class="btn-primary" style="width:100%;" onclick="runLookup()">
           ค้นหาบัตรเข้าร่วมงาน
@@ -1834,7 +1840,7 @@
         </button>
       </div>
       <div class="modal-body">
-        <p><strong>1. วัตถุประสงค์ในการเก็บข้อมูล:</strong> สโมสรนักศึกษาคณะเศรษฐศาสตร์ มหาวิทยาลัยเชียงใหม่ จัดเก็บชื่อ-นามสกุล รหัสนักศึกษา คณะ ชั้นปี อีเมล อาการแพ้ และโรคประจำตัว เพื่อใช้ในการยืนยันสิทธิ์เข้าร่วมกิจกรรม Econ Aurora Night การจัดส่งบัตร E-Ticket การสุ่มรางวัล Lucky Seat และการดูแลความปลอดภัยของผู้เข้าร่วมงาน</p>
+        <p><strong>1. วัตถุประสงค์ในการเก็บข้อมูล:</strong> สโมสรนักศึกษาคณะเศรษฐศาสตร์ มหาวิทยาลัยเชียงใหม่ จัดเก็บชื่อ-นามสกุล รหัสนักศึกษา เบอร์โทรศัพท์ คณะ ชั้นปี อีเมล อาการแพ้ และโรคประจำตัว เพื่อใช้ในการยืนยันสิทธิ์เข้าร่วมกิจกรรม Econ Aurora Night การจัดส่งบัตร E-Ticket การสุ่มรางวัล Lucky Seat และการดูแลความปลอดภัยของผู้เข้าร่วมงาน</p>
         <p><strong>2. การบันทึกและเผยแพร่ภาพถ่าย/วิดีโอ:</strong> ภายในงานจะมีการบันทึกภาพนิ่งและภาพเคลื่อนไหวเพื่อนำไปใช้ในการประชาสัมพันธ์ สรุปผลโครงการ และกิจกรรมต่อเนื่องภายใต้สโมสรนักศึกษาคณะเศรษฐศาสตร์ มหาวิทยาลัยเชียงใหม่</p>
         <p><strong>3. การเก็บรักษาข้อมูล:</strong> ข้อมูลส่วนบุคคลจะถูกจำกัดการเข้าถึงเฉพาะคณะผู้จัดงานที่เกี่ยวข้อง และจะไม่ถูกนำไปจำหน่ายหรือเผยแพร่เพื่อวัตถุประสงค์เชิงพาณิชย์</p>
         <button type="button" class="btn-primary" style="width:100%; margin-top:8px;" onclick="closeModal('pdpaModal')">รับทราบ</button>
@@ -1900,14 +1906,12 @@
         return node;
       }
 
-      // Defs for Stage gradient
       const defs = el('defs', {}, svg);
       const grad = el('linearGradient', { id: 'stageGrad', x1: '0%', y1: '0%', x2: '100%', y2: '100%' }, defs);
       el('stop', { offset: '0%', 'stop-color': '#182A5C' }, grad);
       el('stop', { offset: '55%', 'stop-color': '#3551A3' }, grad);
       el('stop', { offset: '100%', 'stop-color': '#5F7CD6' }, grad);
 
-      // Notched Trapezoid STAGE matching reference geometry
       el('polygon', {
         points: '340,20 580,20 562,40 605,40 572,102 348,102 315,40 358,40',
         fill: 'url(#stageGrad)',
@@ -1944,87 +1948,59 @@
         }, parent);
       }
 
-      // 1) Front 3 staggered clusters directly below STAGE
       const frontGroup = makeGroup('โซนหน้าเวที — มุมมองใกล้ชิดการแสดงจากชมรมดนตรีและ Econ Performance (Free Seating)');
-      const clusterOffsets = [355, 430, 505];
-      clusterOffsets.forEach(cx => {
+      [355, 430, 505].forEach(cx => {
         for (let i = 0; i < 4; i++) drawSeat(frontGroup, cx + 8 + i * 13, 128, 11, 11, '#5874C8');
         for (let i = 0; i < 5; i++) drawSeat(frontGroup, cx + 2 + i * 13, 142, 11, 11, '#5874C8');
         for (let i = 0; i < 6; i++) drawSeat(frontGroup, cx - 4 + i * 13, 156, 11, 11, '#6883D4');
       });
 
-      // 2) Center Main Block (5 widening rows)
       const centerTop = makeGroup('โซนกลางหอประชุมด้านหน้า — มุมมองสมดุลทั้งเวทีและแสงสี (Free Seating)');
-      const centerRows1 = [14, 16, 18, 20, 20];
-      centerRows1.forEach((count, r) => {
-        const rowW = count * 16;
-        const startX = 460 - rowW / 2;
-        for (let c = 0; c < count; c++) {
-          drawSeat(centerTop, startX + c * 16, 192 + r * 17, 13, 13, '#7C96DE');
-        }
+      [14, 16, 18, 20, 20].forEach((count, r) => {
+        const startX = 460 - (count * 16) / 2;
+        for (let c = 0; c < count; c++) drawSeat(centerTop, startX + c * 16, 192 + r * 17, 13, 13, '#7C96DE');
       });
 
-      // 3) Center Mid Block (3 wider rows)
       const centerMid = makeGroup('โซนกลางหอประชุม — พื้นที่รับชมกว้างขวางและได้ยินเสียงดนตรีชัดเจน (Free Seating)');
-      const centerRows2 = [20, 22, 22];
-      centerRows2.forEach((count, r) => {
-        const rowW = count * 16;
-        const startX = 460 - rowW / 2;
-        for (let c = 0; c < count; c++) {
-          drawSeat(centerMid, startX + c * 16, 294 + r * 17, 13, 13, '#8EA6E6');
-        }
+      [20, 22, 22].forEach((count, r) => {
+        const startX = 460 - (count * 16) / 2;
+        for (let c = 0; c < count; c++) drawSeat(centerMid, startX + c * 16, 294 + r * 17, 13, 13, '#8EA6E6');
       });
 
-      // 4) Center Rear Block (2 back rows)
       const centerRear = makeGroup('โซนด้านหลังหอประชุม — มุมมองภาพรวมกว้างทั่วทั้งเวที (Free Seating)');
-      const rearRow1 = 24;
-      for (let c = 0; c < rearRow1; c++) {
-        drawSeat(centerRear, (460 - (rearRow1 * 16) / 2) + c * 16, 370, 13, 13, '#9FB4EC');
-      }
-      const rearRow2 = 18;
-      for (let c = 0; c < rearRow2; c++) {
-        drawSeat(centerRear, (460 - (rearRow2 * 16) / 2) + c * 16, 390, 13, 13, '#9FB4EC');
-      }
+      for (let c = 0; c < 24; c++) drawSeat(centerRear, (460 - (24 * 16) / 2) + c * 16, 370, 13, 13, '#9FB4EC');
+      for (let c = 0; c < 18; c++) drawSeat(centerRear, (460 - (18 * 16) / 2) + c * 16, 390, 13, 13, '#9FB4EC');
 
-      // 5) Angled Left Wing (Upper, Middle, Lower blocks)
       const leftWing = makeGroup('ปีกซ้ายหอประชุม — มุมมองด้านข้างแบบอัฒจันทร์ (Free Seating)');
       const lwTransform = el('g', { transform: 'translate(75, 118) rotate(13)' }, leftWing);
-      // Top small block
       for (let r = 0; r < 3; r++) {
         const cnt = r === 2 ? 6 : 5;
         for (let c = 0; c < cnt; c++) drawSeat(lwTransform, 14 + c * 15, r * 16, 12, 12, '#8CA4E4');
       }
-      // Middle block
       for (let r = 0; r < 5; r++) {
         const cnt = r < 2 ? 7 : (r < 4 ? 8 : 9);
         for (let c = 0; c < cnt; c++) drawSeat(lwTransform, 6 + c * 15, 64 + r * 16, 12, 12, '#7B95D9');
       }
-      // Bottom block
       for (let r = 0; r < 4; r++) {
         const cnt = r < 2 ? 10 : (r === 2 ? 11 : 12);
         for (let c = 0; c < cnt; c++) drawSeat(lwTransform, c * 15, 162 + r * 16, 12, 12, '#6A86D4');
       }
 
-      // 6) Angled Right Wing (Mirrored Upper, Middle, Lower blocks)
       const rightWing = makeGroup('ปีกขวาหอประชุม — มุมมองด้านข้างแบบอัฒจันทร์ (Free Seating)');
       const rwTransform = el('g', { transform: 'translate(845, 118) rotate(-13)' }, rightWing);
-      // Top small block
       for (let r = 0; r < 3; r++) {
         const cnt = r === 2 ? 6 : 5;
         for (let c = 0; c < cnt; c++) drawSeat(rwTransform, -26 - c * 15, r * 16, 12, 12, '#8CA4E4');
       }
-      // Middle block
       for (let r = 0; r < 5; r++) {
         const cnt = r < 2 ? 7 : (r < 4 ? 8 : 9);
         for (let c = 0; c < cnt; c++) drawSeat(rwTransform, -18 - c * 15, 64 + r * 16, 12, 12, '#7B95D9');
       }
-      // Bottom block
       for (let r = 0; r < 4; r++) {
         const cnt = r < 2 ? 10 : (r === 2 ? 11 : 12);
         for (let c = 0; c < cnt; c++) drawSeat(rwTransform, -12 - c * 15, 162 + r * 16, 12, 12, '#6A86D4');
       }
 
-      // Legend Footer inside SVG
       const legend = el('text', {
         x: '460', y: '472', 'text-anchor': 'middle',
         fill: '#4A5B82', 'font-size': '13', 'font-family': 'Prompt, sans-serif'
@@ -2038,15 +2014,8 @@
       document.getElementById(viewId).classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
-    function goHome() {
-      showView('view-landing');
-    }
-
-    function startBooking() {
-      showView('view-booking');
-      goStep(1);
-    }
+    function goHome() { showView('view-landing'); }
+    function startBooking() { showView('view-booking'); goStep(1); }
 
     function switchTab(ev, paneId) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -2083,6 +2052,10 @@
       e.target.value = e.target.value.replace(/\D/g, '').slice(0, 9);
     });
 
+    document.getElementById('phone').addEventListener('input', e => {
+      e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
+    });
+
     function toggleOtherFaculty() {
       const isOther = document.getElementById('faculty').value === 'อื่นๆ';
       document.getElementById('otherFacultyGroup').style.display = isOther ? 'flex' : 'none';
@@ -2104,6 +2077,7 @@
 
       const fullName = document.getElementById('fullName').value.trim();
       const studentId = document.getElementById('studentId').value.trim();
+      const phone = document.getElementById('phone').value.trim();
       const facultySel = document.getElementById('faculty').value;
       const otherFaculty = document.getElementById('otherFaculty').value.trim();
       const gmail = document.getElementById('gmail').value.trim().toLowerCase();
@@ -2119,6 +2093,9 @@
 
       if (!/^\d{9}$/.test(studentId)) { setFieldError('studentId', 'err-studentId', true); valid = false; }
       else setFieldError('studentId', 'err-studentId', false);
+
+      if (!/^0\d{8,9}$/.test(phone)) { setFieldError('phone', 'err-phone', true); valid = false; }
+      else setFieldError('phone', 'err-phone', false);
 
       if (!facultySel) { setFieldError('faculty', 'err-faculty', true); valid = false; }
       else setFieldError('faculty', 'err-faculty', false);
@@ -2147,6 +2124,7 @@
         action: 'register',
         fullName,
         studentId,
+        phone,
         faculty: finalFaculty,
         year: selectedYear,
         gmail,
@@ -2159,6 +2137,7 @@
       const rows = [
         ['ชื่อ-นามสกุล', fullName],
         ['รหัสนักศึกษา', studentId],
+        ['เบอร์โทรศัพท์', phone],
         ['คณะที่สังกัด', finalFaculty],
         ['ชั้นปีที่กำลังศึกษา', `ชั้นปีที่ ${selectedYear}`],
         ['อีเมล Gmail หลัก', gmail],
@@ -2183,9 +2162,7 @@
         body: JSON.stringify(payload),
         redirect: 'follow'
       });
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return await response.json();
     }
 
@@ -2223,11 +2200,7 @@
 
         showAlert('submitAlert', 'error', escapeHtml((res && res.message) || 'ไม่สามารถบันทึกข้อมูลได้ กรุณาตรวจสอบข้อมูลและลองใหม่อีกครั้ง'));
       } catch (err) {
-        showAlert(
-          'submitAlert',
-          'error',
-          'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ลงทะเบียนได้ กรุณาตรวจสอบสัญญาณอินเทอร์เน็ตแล้วกดยืนยันใหม่อีกครั้ง'
-        );
+        showAlert('submitAlert', 'error', 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ลงทะเบียนได้ กรุณาตรวจสอบสัญญาณอินเทอร์เน็ตแล้วกดยืนยันใหม่อีกครั้ง');
       } finally {
         btn.disabled = false;
         backBtn.disabled = false;
@@ -2236,9 +2209,7 @@
     }
 
     function openDuplicateTicket() {
-      if (duplicateTicketCache) {
-        renderTicketScreen(duplicateTicketCache, null, true);
-      }
+      if (duplicateTicketCache) renderTicketScreen(duplicateTicketCache, null, true);
     }
 
     async function runLookup() {
@@ -2247,7 +2218,7 @@
       clearAlert('lookupAlert');
 
       if (!keyword) {
-        showAlert('lookupAlert', 'error', 'กรุณากรอกรหัสนักศึกษา, อีเมล หรือรหัส E-Ticket');
+        showAlert('lookupAlert', 'error', 'กรุณากรอกรหัสนักศึกษา, เบอร์โทร, อีเมล หรือรหัส E-Ticket');
         return;
       }
 
@@ -2331,7 +2302,6 @@
       canvas.height = 580;
       const ctx = canvas.getContext('2d');
 
-      // Clip scalloped ticket shape
       ctx.save();
       ctx.beginPath();
       const r = 28;
@@ -2351,7 +2321,6 @@
       ctx.closePath();
       ctx.clip();
 
-      // Celestial Midnight-Periwinkle Gradient
       const bg = ctx.createLinearGradient(0, 0, 1400, 580);
       bg.addColorStop(0, '#09112A');
       bg.addColorStop(0.48, '#192C60');
@@ -2360,7 +2329,6 @@
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, 1400, 580);
 
-      // Vertical silver light pillars
       [180, 440, 740, 1080].forEach((px, idx) => {
         const pg = ctx.createLinearGradient(px - 60, 0, px + 60, 0);
         pg.addColorStop(0, 'rgba(255,255,255,0)');
@@ -2370,7 +2338,6 @@
         ctx.fillRect(px - 60, 0, 120, 580);
       });
 
-      // Soft starlight dots
       for (let i = 0; i < 70; i++) {
         const sx = (i * 197) % 1360 + 20;
         const sy = (i * 89) % 540 + 20;
@@ -2380,11 +2347,9 @@
         ctx.fill();
       }
 
-      // Stub darker background
       ctx.fillStyle = 'rgba(7, 13, 33, 0.36)';
       ctx.fillRect(1020, 0, 380, 580);
 
-      // Dashed perforation divider
       ctx.strokeStyle = 'rgba(214, 229, 255, 0.48)';
       ctx.lineWidth = 3;
       ctx.setLineDash([12, 10]);
@@ -2394,24 +2359,20 @@
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Inner crystal frame on main side
       ctx.strokeStyle = 'rgba(218, 232, 255, 0.35)';
       ctx.lineWidth = 2;
       ctx.strokeRect(48, 36, 932, 508);
 
-      // Text Content
       ctx.fillStyle = '#C9DEFF';
       ctx.font = '500 20px Prompt, sans-serif';
       ctx.fillText('สโมสรนักศึกษาคณะเศรษฐศาสตร์ มหาวิทยาลัยเชียงใหม่', 84, 88);
 
-      // Badge
       ctx.fillStyle = 'rgba(255,255,255,0.16)';
       ctx.fillRect(676, 58, 270, 38);
       ctx.fillStyle = '#FFFFFF';
       ctx.font = '600 16px Prompt, sans-serif';
       ctx.fillText('FREE ENTRY • FREE SEATING', 700, 83);
 
-      // Event Title
       ctx.fillStyle = '#FFFFFF';
       ctx.font = '700 54px "Cinzel Decorative", serif';
       ctx.fillText('ECON AURORA NIGHT', 84, 174);
@@ -2420,14 +2381,12 @@
       ctx.font = 'italic 26px "Cormorant Garamond", serif';
       ctx.fillText('A New Light, A New Beginning', 84, 214);
 
-      // Divider
       ctx.strokeStyle = 'rgba(214, 228, 255, 0.28)';
       ctx.beginPath();
       ctx.moveTo(84, 246);
       ctx.lineTo(944, 246);
       ctx.stroke();
 
-      // Attendee Info Grid
       function drawField(label, val, x, y) {
         ctx.fillStyle = '#AEC6F6';
         ctx.font = '400 18px Prompt, sans-serif';
@@ -2442,7 +2401,6 @@
       drawField('คณะ / ชั้นปี', `${t.faculty || '-'} (ปี ${t.year || '-'})`, 84, 412);
       drawField('วัน-เวลา และสถานที่', '6 ก.พ. 2025 | 17:00 น. • The Auditorium', 540, 412);
 
-      // Right Stub Content
       ctx.textAlign = 'center';
       ctx.fillStyle = '#C4D7FF';
       ctx.font = '500 18px Prompt, sans-serif';
@@ -2452,7 +2410,6 @@
       ctx.font = '700 38px Prompt, sans-serif';
       ctx.fillText(code, 1205, 166);
 
-      // Barcode lines on canvas
       let hash = 0;
       for (let i = 0; i < code.length; i++) hash = ((hash << 5) - hash) + code.charCodeAt(i);
       let bx = 1075;
@@ -2485,12 +2442,8 @@
         setTimeout(() => document.getElementById('lookupKeyword').focus(), 100);
       }
     }
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-    function backdropClose(ev, id) {
-      if (ev.target.id === id) closeModal(id);
-    }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function backdropClose(ev, id) { if (ev.target.id === id) closeModal(id); }
     function showAlert(id, type, html) {
       const box = document.getElementById(id);
       box.className = `alert-box show ${type}`;
